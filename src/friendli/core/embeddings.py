@@ -116,7 +116,7 @@ class SyncEmbeddings(BaseEmbeddings, SyncSDK):
                 tags=["SyncDedicated.Embeddings"],
                 extensions={
                     "x-mint": {
-                        "content": "Generate an embedding vector from input text or token sequence.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Generate an embedding vector from input text or token sequence.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/embeddings",
                         "metadata": {
                             "description": "Generate an embedding vector from input text or token sequence.",
@@ -242,7 +242,7 @@ class AsyncEmbeddings(BaseEmbeddings, AsyncSDK):
                 tags=["AsyncDedicated.Embeddings"],
                 extensions={
                     "x-mint": {
-                        "content": "Generate an embedding vector from input text or token sequence.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Generate an embedding vector from input text or token sequence.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/embeddings",
                         "metadata": {
                             "description": "Generate an embedding vector from input text or token sequence.",

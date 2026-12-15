@@ -133,7 +133,7 @@ class SyncUsage(BaseUsage, SyncSDK):
                 tags=["SyncUsage"],
                 extensions={
                     "x-mint": {
-                        "content": "Get usage details for the team.\n\nIf `X-Friendli-Team` is omitted, this endpoint uses the default team configured in Friendli Suite.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Get usage details for the team.\n\nIf `X-Friendli-Team` is omitted, this endpoint uses the default team configured in Friendli Suite.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/administration/usage",
                         "metadata": {
                             "description": "Get usage details for the team.",
@@ -274,7 +274,7 @@ class AsyncUsage(BaseUsage, AsyncSDK):
                 tags=["AsyncUsage"],
                 extensions={
                     "x-mint": {
-                        "content": "Get usage details for the team.\n\nIf `X-Friendli-Team` is omitted, this endpoint uses the default team configured in Friendli Suite.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Get usage details for the team.\n\nIf `X-Friendli-Team` is omitted, this endpoint uses the default team configured in Friendli Suite.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/administration/usage",
                         "metadata": {
                             "description": "Get usage details for the team.",

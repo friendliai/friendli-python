@@ -1,0 +1,10 @@
+# HuggingFaceAdapter
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `type`                                                                                     | [models.LoraAdapterType](../models/loraadaptertype.md)                                     | :heavy_check_mark:                                                                         | A LoRA adapter from a Hugging Face repo.                                                   |
+| `route`                                                                                    | *str*                                                                                      | :heavy_check_mark:                                                                         | Name that selects this adapter: send requests with `model` set to `{endpoint_id}:{route}`. |
+| `repo`                                                                                     | *str*                                                                                      | :heavy_check_mark:                                                                         | Hugging Face repo of the LoRA adapter (e.g. `my-org/qwen3-8b-sql-lora`).                   |

@@ -29,6 +29,7 @@ from friendli.core.dedicated_textclassification import (
 from friendli.core.dedicated_token import AsyncDedicatedToken, SyncDedicatedToken
 from friendli.core.embeddings import AsyncEmbeddings, SyncEmbeddings
 from friendli.core.endpoint import AsyncEndpoint, SyncEndpoint
+from friendli.core.endpointv1 import AsyncEndpointV1, SyncEndpointV1
 
 from .basesdk import AsyncSDK, BaseSDK, SyncSDK
 from .sdkconfiguration import SDKConfiguration
@@ -57,6 +58,7 @@ class SyncDedicated(BaseDedicated, SyncSDK):
     audio: SyncDedicatedAudio
     text_classification: SyncDedicatedTextClassification
     endpoint: SyncEndpoint
+    endpoint_v1: SyncEndpointV1
 
     def _init_sdks(self):
         self.chat = SyncDedicatedChat(
@@ -90,6 +92,9 @@ class SyncDedicated(BaseDedicated, SyncSDK):
             self.sdk_configuration, parent_ref=self.parent_ref
         )
         self.endpoint = SyncEndpoint(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.endpoint_v1 = SyncEndpointV1(
+            self.sdk_configuration, parent_ref=self.parent_ref
+        )
 
 
 class AsyncDedicated(BaseDedicated, AsyncSDK):
@@ -104,6 +109,7 @@ class AsyncDedicated(BaseDedicated, AsyncSDK):
     audio: AsyncDedicatedAudio
     text_classification: AsyncDedicatedTextClassification
     endpoint: AsyncEndpoint
+    endpoint_v1: AsyncEndpointV1
 
     def _init_sdks(self):
         self.chat = AsyncDedicatedChat(
@@ -137,5 +143,8 @@ class AsyncDedicated(BaseDedicated, AsyncSDK):
             self.sdk_configuration, parent_ref=self.parent_ref
         )
         self.endpoint = AsyncEndpoint(
+            self.sdk_configuration, parent_ref=self.parent_ref
+        )
+        self.endpoint_v1 = AsyncEndpointV1(
             self.sdk_configuration, parent_ref=self.parent_ref
         )

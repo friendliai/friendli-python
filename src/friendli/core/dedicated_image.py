@@ -127,7 +127,7 @@ class SyncDedicatedImage(BaseDedicatedImage, SyncSDK):
                 tags=["SyncDedicated.Image"],
                 extensions={
                     "x-mint": {
-                        "content": "Generate an image from a text prompt.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Generate an image from a text prompt.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/image-generations",
                         "metadata": {
                             "description": "Generate an image from a text prompt.",
@@ -258,7 +258,7 @@ class SyncDedicatedImage(BaseDedicatedImage, SyncSDK):
                 tags=["SyncDedicated.Image"],
                 extensions={
                     "x-mint": {
-                        "content": "Edit an image based on a text prompt.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Edit an image based on a text prompt.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/image-edits",
                         "metadata": {
                             "description": "Edit an image based on a text prompt.",
@@ -397,7 +397,7 @@ class AsyncDedicatedImage(BaseDedicatedImage, AsyncSDK):
                 tags=["AsyncDedicated.Image"],
                 extensions={
                     "x-mint": {
-                        "content": "Generate an image from a text prompt.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Generate an image from a text prompt.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/image-generations",
                         "metadata": {
                             "description": "Generate an image from a text prompt.",
@@ -528,7 +528,7 @@ class AsyncDedicatedImage(BaseDedicatedImage, AsyncSDK):
                 tags=["AsyncDedicated.Image"],
                 extensions={
                     "x-mint": {
-                        "content": "Edit an image based on a text prompt.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Edit an image based on a text prompt.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/image-edits",
                         "metadata": {
                             "description": "Edit an image based on a text prompt.",

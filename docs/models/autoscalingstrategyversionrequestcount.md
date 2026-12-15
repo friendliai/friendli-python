@@ -1,0 +1,9 @@
+# AutoscalingStrategyVersionRequestCount
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `type`                                                                                                       | [models.AutoscalingStrategyVersionTypeRequestCount](../models/autoscalingstrategyversiontyperequestcount.md) | :heavy_check_mark:                                                                                           | Adds replicas when active requests per running replica exceed `threshold`.                                   |
+| `threshold`                                                                                                  | *int*                                                                                                        | :heavy_check_mark:                                                                                           | Active requests per running replica.                                                                         |

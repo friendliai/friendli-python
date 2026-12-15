@@ -134,7 +134,7 @@ class SyncDedicatedAudio(BaseDedicatedAudio, SyncSDK):
                 tags=["SyncDedicated.Audio"],
                 extensions={
                     "x-mint": {
-                        "content": "Transcribe an audio file into text.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Transcribe an audio file into text.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/audio-transcriptions",
                         "metadata": {
                             "description": "Transcribe an audio file into text.",
@@ -286,7 +286,7 @@ class AsyncDedicatedAudio(BaseDedicatedAudio, AsyncSDK):
                 tags=["AsyncDedicated.Audio"],
                 extensions={
                     "x-mint": {
-                        "content": "Transcribe an audio file into text.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Transcribe an audio file into text.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/audio-transcriptions",
                         "metadata": {
                             "description": "Transcribe an audio file into text.",

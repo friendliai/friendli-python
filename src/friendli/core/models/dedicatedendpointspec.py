@@ -54,11 +54,11 @@ class DedicatedEndpointSpecTypedDict(TypedDict):
     max_context_length: NotRequired[Nullable[int]]
     "The maximum context length (input + output tokens) to serve with."
     curr_replica_cnt: NotRequired[Nullable[int]]
-    "The current number of replicas."
+    "The number of replicas ready to serve inference requests. During an update, this includes previous-version replicas that are still serving."
     desired_replica_cnt: NotRequired[Nullable[int]]
-    "The desired number of replicas."
+    "The number of replicas the endpoint is scaling to right now. The autoscaler sets it from current load, between `autoscalingMin` and `autoscalingMax`."
     updated_replica_cnt: NotRequired[Nullable[int]]
-    "The updated number of replicas."
+    "The number of replicas on the latest version. During an update, this includes new-version replicas that are still starting."
 
 
 class DedicatedEndpointSpec(BaseModel):
@@ -107,15 +107,15 @@ class DedicatedEndpointSpec(BaseModel):
     curr_replica_cnt: Annotated[
         OptionalNullable[int], pydantic.Field(alias="currReplicaCnt")
     ] = UNSET
-    "The current number of replicas."
+    "The number of replicas ready to serve inference requests. During an update, this includes previous-version replicas that are still serving."
     desired_replica_cnt: Annotated[
         OptionalNullable[int], pydantic.Field(alias="desiredReplicaCnt")
     ] = UNSET
-    "The desired number of replicas."
+    "The number of replicas the endpoint is scaling to right now. The autoscaler sets it from current load, between `autoscalingMin` and `autoscalingMax`."
     updated_replica_cnt: Annotated[
         OptionalNullable[int], pydantic.Field(alias="updatedReplicaCnt")
     ] = UNSET
-    "The updated number of replicas."
+    "The number of replicas on the latest version. During an update, this includes new-version replicas that are still starting."
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

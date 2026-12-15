@@ -114,7 +114,7 @@ class SyncDedicatedTextClassification(BaseDedicatedTextClassification, SyncSDK):
                 tags=["SyncDedicated.TextClassification"],
                 extensions={
                     "x-mint": {
-                        "content": "Classify text input into categories with per-class probabilities.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Classify text input into categories with per-class probabilities.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/text-classification",
                         "metadata": {
                             "description": "Classify text input into categories with per-class probabilities.",
@@ -240,7 +240,7 @@ class AsyncDedicatedTextClassification(BaseDedicatedTextClassification, AsyncSDK
                 tags=["AsyncDedicated.TextClassification"],
                 extensions={
                     "x-mint": {
-                        "content": "Classify text input into categories with per-class probabilities.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Classify text input into categories with per-class probabilities.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/text-classification",
                         "metadata": {
                             "description": "Classify text input into categories with per-class probabilities.",
