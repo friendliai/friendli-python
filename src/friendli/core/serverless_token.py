@@ -100,7 +100,7 @@ class SyncServerlessToken(BaseServerlessToken, SyncSDK):
                 tags=["SyncServerless.Token"],
                 extensions={
                     "x-mint": {
-                        "content": "Convert text input into token IDs.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Convert text input into token IDs.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/model-apis/tokenization",
                         "metadata": {
                             "description": "Convert text input into token IDs.",
@@ -210,7 +210,7 @@ class SyncServerlessToken(BaseServerlessToken, SyncSDK):
                 tags=["SyncServerless.Token"],
                 extensions={
                     "x-mint": {
-                        "content": "Convert a list of token IDs back into text.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Convert a list of token IDs back into text.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/model-apis/detokenization",
                         "metadata": {
                             "description": "Convert a list of token IDs back into text.",
@@ -322,7 +322,7 @@ class AsyncServerlessToken(BaseServerlessToken, AsyncSDK):
                 tags=["AsyncServerless.Token"],
                 extensions={
                     "x-mint": {
-                        "content": "Convert text input into token IDs.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Convert text input into token IDs.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/model-apis/tokenization",
                         "metadata": {
                             "description": "Convert text input into token IDs.",
@@ -432,7 +432,7 @@ class AsyncServerlessToken(BaseServerlessToken, AsyncSDK):
                 tags=["AsyncServerless.Token"],
                 extensions={
                     "x-mint": {
-                        "content": "Convert a list of token IDs back into text.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Convert a list of token IDs back into text.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/model-apis/detokenization",
                         "metadata": {
                             "description": "Convert a list of token IDs back into text.",

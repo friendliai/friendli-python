@@ -1,0 +1,15 @@
+# CreateDedicatedEndpointBody
+
+
+## Fields
+
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `project_id`                                                             | *str*                                                                    | :heavy_check_mark:                                                       | The ID of the project that owns the endpoint.                            |
+| `name`                                                                   | *OptionalNullable[str]*                                                  | :heavy_minus_sign:                                                       | The name of the endpoint. If omitted or `null`, the endpoint ID is used. |
+| `comment`                                                                | *Optional[str]*                                                          | :heavy_minus_sign:                                                       | Comment on the endpoint's first version.                                 |
+| `model`                                                                  | [models.ModelSettings](../models/modelsettings.md)                       | :heavy_check_mark:                                                       | N/A                                                                      |
+| `compute`                                                                | [models.ComputeSettings](../models/computesettings.md)                   | :heavy_check_mark:                                                       | N/A                                                                      |
+| `engine`                                                                 | [Optional[models.EngineSettings]](../models/enginesettings.md)           | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `policy`                                                                 | [models.PolicySettings](../models/policysettings.md)                     | :heavy_check_mark:                                                       | N/A                                                                      |
+| `logging`                                                                | [Optional[models.LoggingSettings]](../models/loggingsettings.md)         | :heavy_minus_sign:                                                       | N/A                                                                      |

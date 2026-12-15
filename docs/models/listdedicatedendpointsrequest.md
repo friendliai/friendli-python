@@ -1,0 +1,11 @@
+# ListDedicatedEndpointsRequest
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `project_id`                                                                           | *str*                                                                                  | :heavy_check_mark:                                                                     | The ID of the project. Lists the endpoints of this project.                            |
+| `statuses`                                                                             | List[[models.ListDedicatedEndpointsStatus](../models/listdedicatedendpointsstatus.md)] | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `cursor`                                                                               | *Optional[str]*                                                                        | :heavy_minus_sign:                                                                     | The `next_cursor` from the previous response. Omit for the first page.                 |
+| `limit`                                                                                | *Optional[int]*                                                                        | :heavy_minus_sign:                                                                     | A limit on the number of items to return, between `1` and `100`. Defaults to `25`.     |

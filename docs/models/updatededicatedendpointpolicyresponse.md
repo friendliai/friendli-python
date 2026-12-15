@@ -1,0 +1,9 @@
+# UpdateDedicatedEndpointPolicyResponse
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `headers`                                                                                              | Dict[str, List[*str*]]                                                                                 | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `result`                                                                                               | [models.DedicatedEndpointVersionCreatedResponse](../models/dedicatedendpointversioncreatedresponse.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |

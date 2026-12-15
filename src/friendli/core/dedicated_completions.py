@@ -109,7 +109,7 @@ class SyncDedicatedCompletions(BaseDedicatedCompletions, SyncSDK):
                 tags=["SyncDedicated.Completions"],
                 extensions={
                     "x-mint": {
-                        "content": "Generate a text completion from a prompt or token sequence. Supports streaming and configurable generation parameters.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Generate a text completion from a prompt or token sequence. Supports streaming and configurable generation parameters.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/completions",
                         "metadata": {
                             "description": "Generate a text completion from a prompt or token sequence. Supports streaming and configurable generation parameters.",
@@ -236,7 +236,7 @@ class AsyncDedicatedCompletions(BaseDedicatedCompletions, AsyncSDK):
                 tags=["AsyncDedicated.Completions"],
                 extensions={
                     "x-mint": {
-                        "content": "Generate a text completion from a prompt or token sequence. Supports streaming and configurable generation parameters.\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Generate a text completion from a prompt or token sequence. Supports streaming and configurable generation parameters.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/inference/completions",
                         "metadata": {
                             "description": "Generate a text completion from a prompt or token sequence. Supports streaming and configurable generation parameters.",

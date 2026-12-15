@@ -127,7 +127,7 @@ wheels = [
 
 [[package]]
 name = "friendli"
-version = "0.16.6"
+version = "0.16.8"
 source = { editable = "." }
 dependencies = [
     { name = "certifi" },

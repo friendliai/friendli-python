@@ -116,7 +116,7 @@ class SyncServerlessChatRender(BaseServerlessChatRender, SyncSDK):
                 tags=["SyncServerless.ChatRender"],
                 extensions={
                     "x-mint": {
-                        "content": "Render a list of chat messages into the prompt text sent to the model.\n\nSee available models at [this pricing table](/guides/model-apis/pricing).\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Render a list of chat messages into the prompt text sent to the model.\n\nSee available models at [this pricing table](/guides/model-apis/pricing).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/model-apis/chat-render",
                         "metadata": {
                             "description": "Render a list of chat messages into the prompt text sent to the model.",
@@ -242,7 +242,7 @@ class AsyncServerlessChatRender(BaseServerlessChatRender, AsyncSDK):
                 tags=["AsyncServerless.ChatRender"],
                 extensions={
                     "x-mint": {
-                        "content": "Render a list of chat messages into the prompt text sent to the model.\n\nSee available models at [this pricing table](/guides/model-apis/pricing).\n\nTo request successfully, it is mandatory to enter a **Personal API Key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API Key.",
+                        "content": "Render a list of chat messages into the prompt text sent to the model.\n\nSee available models at [this pricing table](/guides/model-apis/pricing).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/model-apis/chat-render",
                         "metadata": {
                             "description": "Render a list of chat messages into the prompt text sent to the model.",

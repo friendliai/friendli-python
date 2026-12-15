@@ -125,7 +125,7 @@ with SyncFriendli(
     token=os.getenv("FRIENDLI_TOKEN"),
 ) as friendli:
     res = friendli.serverless.chat.complete(
-        model="zai-org/GLM-5.3",
+        model="zai-org/GLM-5.4",
         messages=[
             {
                 "role": "system",
@@ -162,7 +162,7 @@ async def main():
         token=os.getenv("FRIENDLI_TOKEN"),
     ) as friendli:
         res = await friendli.serverless.chat.complete(
-            model="zai-org/GLM-5.3",
+            model="zai-org/GLM-5.4",
             messages=[
                 {
                     "role": "system",
@@ -207,7 +207,7 @@ with SyncFriendli(
     token=os.getenv("FRIENDLI_TOKEN"),
 ) as friendli:
     res = friendli.serverless.chat.complete(
-        model="zai-org/GLM-5.3",
+        model="zai-org/GLM-5.4",
         messages=[
             {
                 "role": "system",
@@ -307,6 +307,26 @@ with SyncFriendli(
 * [terminate](docs/sdks/endpoint/README.md#terminate) - Terminate endpoint
 * [restart](docs/sdks/endpoint/README.md#restart) - Restart endpoint
 
+### [Dedicated.EndpointV1](docs/sdks/endpointv1/README.md)
+
+* [list_computes](docs/sdks/endpointv1/README.md#list_computes) - List Dedicated Endpoint Compute Instance Types
+* [create](docs/sdks/endpointv1/README.md#create) - Create a Dedicated Endpoint
+* [list](docs/sdks/endpointv1/README.md#list) - List Dedicated Endpoints
+* [get](docs/sdks/endpointv1/README.md#get) - Get a Dedicated Endpoint
+* [update](docs/sdks/endpointv1/README.md#update) - Update a Dedicated Endpoint
+* [delete](docs/sdks/endpointv1/README.md#delete) - Delete a Dedicated Endpoint
+* [check_health](docs/sdks/endpointv1/README.md#check_health) - Check Dedicated Endpoint Health
+* [list_replicas](docs/sdks/endpointv1/README.md#list_replicas) - List Dedicated Endpoint Replicas
+* [update_policy](docs/sdks/endpointv1/README.md#update_policy) - Update Dedicated Endpoint Policy
+* [rename](docs/sdks/endpointv1/README.md#rename) - Rename a Dedicated Endpoint
+* [list_versions](docs/sdks/endpointv1/README.md#list_versions) - List Dedicated Endpoint Versions
+* [get_version](docs/sdks/endpointv1/README.md#get_version) - Get a Dedicated Endpoint Version
+* [apply_version](docs/sdks/endpointv1/README.md#apply_version) - Apply a Dedicated Endpoint Version
+* [sleep](docs/sdks/endpointv1/README.md#sleep) - Sleep a Dedicated Endpoint
+* [wake](docs/sdks/endpointv1/README.md#wake) - Wake a Dedicated Endpoint
+* [stop](docs/sdks/endpointv1/README.md#stop) - Stop a Dedicated Endpoint
+* [start](docs/sdks/endpointv1/README.md#start) - Start a Dedicated Endpoint
+
 ### [Dedicated.Image](docs/sdks/dedicatedimage/README.md)
 
 * [generate](docs/sdks/dedicatedimage/README.md#generate) - Image generations
@@ -390,7 +410,7 @@ with SyncFriendli(
     token=os.getenv("FRIENDLI_TOKEN"),
 ) as friendli:
     res = friendli.serverless.chat.complete(
-        model="zai-org/GLM-5.3",
+        model="zai-org/GLM-5.4",
         messages=[
             {
                 "role": "system",
@@ -465,7 +485,7 @@ with SyncFriendli(
     token=os.getenv("FRIENDLI_TOKEN"),
 ) as friendli:
     res = friendli.serverless.chat.complete(
-        model="zai-org/GLM-5.3",
+        model="zai-org/GLM-5.4",
         messages=[
             {
                 "role": "system",
@@ -498,7 +518,7 @@ with SyncFriendli(
     token=os.getenv("FRIENDLI_TOKEN"),
 ) as friendli:
     res = friendli.serverless.chat.complete(
-        model="zai-org/GLM-5.3",
+        model="zai-org/GLM-5.4",
         messages=[
             {
                 "role": "system",
@@ -553,7 +573,7 @@ with SyncFriendli(
                     "content": "Hello, summarize what you can do in one sentence.",
                 },
             ],
-            model="zai-org/GLM-5.3",
+            model="zai-org/GLM-5.4",
             stream=True,
             additional_properties={},
         )
@@ -582,7 +602,7 @@ with SyncFriendli(
 **Primary error:**
 * [`FriendliCoreError`](./src/friendli/core/models/friendlicoreerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (7)</summary>
+<details><summary>Less common errors (75)</summary>
 
 <br />
 
@@ -593,8 +613,76 @@ with SyncFriendli(
 
 
 **Inherit from [`FriendliCoreError`](./src/friendli/core/models/friendlicoreerror.py)**:
-* [`MessagesErrorResponse`](./src/friendli/core/models/messageserrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 3 of 45 methods.*
-* [`HTTPValidationError`](./src/friendli/core/models/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 1 of 45 methods.*
+* [`MessagesErrorResponse`](./src/friendli/core/models/messageserrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 3 of 62 methods.*
+* [`ListDedicatedComputeTypesUnauthorizedError`](./src/friendli/core/models/listdedicatedcomputetypesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`CreateDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/creatededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointsUnauthorizedError`](./src/friendli/core/models/listdedicatedendpointsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`GetDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/getdedicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/updatededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`DeleteDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/deletededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`CheckDedicatedEndpointHealthUnauthorizedError`](./src/friendli/core/models/checkdedicatedendpointhealthunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointReplicasUnauthorizedError`](./src/friendli/core/models/listdedicatedendpointreplicasunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointPolicyUnauthorizedError`](./src/friendli/core/models/updatededicatedendpointpolicyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`RenameDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/renamededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointVersionsUnauthorizedError`](./src/friendli/core/models/listdedicatedendpointversionsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`GetDedicatedEndpointVersionUnauthorizedError`](./src/friendli/core/models/getdedicatedendpointversionunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`ApplyDedicatedEndpointVersionUnauthorizedError`](./src/friendli/core/models/applydedicatedendpointversionunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`SleepDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/sleepdedicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`WakeDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/wakededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`StopDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/stopdedicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`StartDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/startdedicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedComputeTypesForbiddenError`](./src/friendli/core/models/listdedicatedcomputetypesforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`CreateDedicatedEndpointForbiddenError`](./src/friendli/core/models/creatededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointsForbiddenError`](./src/friendli/core/models/listdedicatedendpointsforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`GetDedicatedEndpointForbiddenError`](./src/friendli/core/models/getdedicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointForbiddenError`](./src/friendli/core/models/updatededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`DeleteDedicatedEndpointForbiddenError`](./src/friendli/core/models/deletededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`CheckDedicatedEndpointHealthForbiddenError`](./src/friendli/core/models/checkdedicatedendpointhealthforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointReplicasForbiddenError`](./src/friendli/core/models/listdedicatedendpointreplicasforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointPolicyForbiddenError`](./src/friendli/core/models/updatededicatedendpointpolicyforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`RenameDedicatedEndpointForbiddenError`](./src/friendli/core/models/renamededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointVersionsForbiddenError`](./src/friendli/core/models/listdedicatedendpointversionsforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`GetDedicatedEndpointVersionForbiddenError`](./src/friendli/core/models/getdedicatedendpointversionforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`ApplyDedicatedEndpointVersionForbiddenError`](./src/friendli/core/models/applydedicatedendpointversionforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`SleepDedicatedEndpointForbiddenError`](./src/friendli/core/models/sleepdedicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`WakeDedicatedEndpointForbiddenError`](./src/friendli/core/models/wakededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`StopDedicatedEndpointForbiddenError`](./src/friendli/core/models/stopdedicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`StartDedicatedEndpointForbiddenError`](./src/friendli/core/models/startdedicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedComputeTypesNotFoundError`](./src/friendli/core/models/listdedicatedcomputetypesnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`CreateDedicatedEndpointNotFoundError`](./src/friendli/core/models/creatededicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointsNotFoundError`](./src/friendli/core/models/listdedicatedendpointsnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`GetDedicatedEndpointNotFoundError`](./src/friendli/core/models/getdedicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointNotFoundError`](./src/friendli/core/models/updatededicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`DeleteDedicatedEndpointNotFoundError`](./src/friendli/core/models/deletededicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`CheckDedicatedEndpointHealthNotFoundError`](./src/friendli/core/models/checkdedicatedendpointhealthnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointReplicasNotFoundError`](./src/friendli/core/models/listdedicatedendpointreplicasnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointPolicyNotFoundError`](./src/friendli/core/models/updatededicatedendpointpolicynotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`RenameDedicatedEndpointNotFoundError`](./src/friendli/core/models/renamededicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointVersionsNotFoundError`](./src/friendli/core/models/listdedicatedendpointversionsnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`GetDedicatedEndpointVersionNotFoundError`](./src/friendli/core/models/getdedicatedendpointversionnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`ApplyDedicatedEndpointVersionNotFoundError`](./src/friendli/core/models/applydedicatedendpointversionnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`SleepDedicatedEndpointNotFoundError`](./src/friendli/core/models/sleepdedicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`WakeDedicatedEndpointNotFoundError`](./src/friendli/core/models/wakededicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`StopDedicatedEndpointNotFoundError`](./src/friendli/core/models/stopdedicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`StartDedicatedEndpointNotFoundError`](./src/friendli/core/models/startdedicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointConflictError`](./src/friendli/core/models/updatededicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`DeleteDedicatedEndpointConflictError`](./src/friendli/core/models/deletededicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointPolicyConflictError`](./src/friendli/core/models/updatededicatedendpointpolicyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`SleepDedicatedEndpointConflictError`](./src/friendli/core/models/sleepdedicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`WakeDedicatedEndpointConflictError`](./src/friendli/core/models/wakededicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`StartDedicatedEndpointConflictError`](./src/friendli/core/models/startdedicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`HTTPValidationError`](./src/friendli/core/models/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 1 of 62 methods.*
+* [`CreateDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/creatededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/updatededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`DeleteDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/deletededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointPolicyTooManyRequestsError`](./src/friendli/core/models/updatededicatedendpointpolicytoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`RenameDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/renamededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`ApplyDedicatedEndpointVersionTooManyRequestsError`](./src/friendli/core/models/applydedicatedendpointversiontoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`SleepDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/sleepdedicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`WakeDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/wakededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`StopDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/stopdedicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`StartDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/startdedicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`CheckDedicatedEndpointHealthResponseError`](./src/friendli/core/models/checkdedicatedendpointhealthresponseerror.py): The endpoint can serve requests. Status code `503`. Applicable to 1 of 62 methods.*
 * [`ResponseValidationError`](./src/friendli/core/models/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>
@@ -618,7 +706,7 @@ with SyncFriendli(
     token=os.getenv("FRIENDLI_TOKEN"),
 ) as friendli:
     res = friendli.serverless.chat.complete(
-        model="zai-org/GLM-5.3",
+        model="zai-org/GLM-5.4",
         messages=[
             {
                 "role": "system",
@@ -814,7 +902,7 @@ logging.basicConfig(level=logging.DEBUG)
 s = SyncFriendli(debug_logger=logging.getLogger("friendli"))
 ```
 
-You can also enable a default debug logger by setting an environment variable `FRIENDLI_DEBUG` to true.
+You can also enable a default debug logger by setting an environment variable `FRIENDLI_DEBUG` to `true`, `1`, `yes` or `on` (case-insensitive). Any other value leaves it off.
 <!-- End Debugging [debug] -->
 
 <!-- Start IDE Support [idesupport] -->
