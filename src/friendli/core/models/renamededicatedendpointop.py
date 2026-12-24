@@ -62,6 +62,28 @@ class RenameDedicatedEndpointTooManyRequestsError(FriendliCoreError):
         object.__setattr__(self, "data", data)
 
 
+class RenameDedicatedEndpointUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class RenameDedicatedEndpointUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: RenameDedicatedEndpointUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: RenameDedicatedEndpointUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class RenameDedicatedEndpointNotFoundErrorData(BaseModel):
     error: ErrorObject
 

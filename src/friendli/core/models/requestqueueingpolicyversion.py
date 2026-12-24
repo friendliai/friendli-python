@@ -40,8 +40,8 @@ RequestQueueingPolicyVersionTypeRequestCount = Literal["REQUEST_COUNT",]
 class RequestQueueingPolicyVersionRequestCountTypedDict(TypedDict):
     type: RequestQueueingPolicyVersionTypeRequestCount
     "Queues requests once active requests reach `threshold`."
-    threshold: int
-    "Value of the `type` metric at which requests start queueing. For `REQUEST_COUNT`, a number of active requests."
+    threshold: float
+    "Value of the `type` metric at which requests start queueing. For `REQUEST_COUNT`, the number of active requests per replica."
     timeout_seconds: NotRequired[Nullable[float]]
     "How long a request can wait in the queue. A request that waits longer gets `429`. `null` for no limit."
 
@@ -49,8 +49,8 @@ class RequestQueueingPolicyVersionRequestCountTypedDict(TypedDict):
 class RequestQueueingPolicyVersionRequestCount(BaseModel):
     type: RequestQueueingPolicyVersionTypeRequestCount
     "Queues requests once active requests reach `threshold`."
-    threshold: int
-    "Value of the `type` metric at which requests start queueing. For `REQUEST_COUNT`, a number of active requests."
+    threshold: float
+    "Value of the `type` metric at which requests start queueing. For `REQUEST_COUNT`, the number of active requests per replica."
     timeout_seconds: OptionalNullable[float] = UNSET
     "How long a request can wait in the queue. A request that waits longer gets `429`. `null` for no limit."
 

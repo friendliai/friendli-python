@@ -66,6 +66,28 @@ class ListDedicatedComputeTypesRequest(BaseModel):
         return m
 
 
+class ListDedicatedComputeTypesUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class ListDedicatedComputeTypesUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: ListDedicatedComputeTypesUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: ListDedicatedComputeTypesUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class ListDedicatedComputeTypesNotFoundErrorData(BaseModel):
     error: ErrorObject
 

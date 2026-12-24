@@ -1,19 +1,19 @@
-speakeasyVersion: 1.814.4
+speakeasyVersion: 1.814.8
 sources:
     Friendli-API-Schema:
         sourceNamespace: friendli-api-schema
-        sourceRevisionDigest: sha256:8245fb10424eb3ac174f34008fa0cc6a2c307fc72ebec66de94a8ba563a60b20
-        sourceBlobDigest: sha256:b4d2e7f1d5992298569d437dbd1bae9f0e9c0a788a2fd321a1a32c683ff01dfb
+        sourceRevisionDigest: sha256:ae8ec562786a2c88d02be6e74df655d6b14f81f79c5ef7cded555bafa8d2cf00
+        sourceBlobDigest: sha256:a6b6c7da813f7ec25691b19535e93bf373869864fc435adb77157c66e4eb0b18
         tags:
             - latest
 targets:
     friendli:
         source: Friendli-API-Schema
         sourceNamespace: friendli-api-schema
-        sourceRevisionDigest: sha256:8245fb10424eb3ac174f34008fa0cc6a2c307fc72ebec66de94a8ba563a60b20
-        sourceBlobDigest: sha256:b4d2e7f1d5992298569d437dbd1bae9f0e9c0a788a2fd321a1a32c683ff01dfb
+        sourceRevisionDigest: sha256:ae8ec562786a2c88d02be6e74df655d6b14f81f79c5ef7cded555bafa8d2cf00
+        sourceBlobDigest: sha256:a6b6c7da813f7ec25691b19535e93bf373869864fc435adb77157c66e4eb0b18
         codeSamplesNamespace: friendli-api-schema-code-samples
-        codeSamplesRevisionDigest: sha256:0d968e585a7499ff6db4cfe6555520d3cc0fd809bd24260a670edba7edd8ff33
+        codeSamplesRevisionDigest: sha256:30aed7a696d3fdbbf842e5b208bf4f0ef9dccdd8e38f2757dfba18d0416f3169
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

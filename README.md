@@ -602,7 +602,7 @@ with SyncFriendli(
 **Primary error:**
 * [`FriendliCoreError`](./src/friendli/core/models/friendlicoreerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (75)</summary>
+<details><summary>Less common errors (93)</summary>
 
 <br />
 
@@ -614,6 +614,8 @@ with SyncFriendli(
 
 **Inherit from [`FriendliCoreError`](./src/friendli/core/models/friendlicoreerror.py)**:
 * [`MessagesErrorResponse`](./src/friendli/core/models/messageserrorresponse.py): Unprocessable Entity. Status code `422`. Applicable to 3 of 62 methods.*
+* [`GetCostUnauthorizedError`](./src/friendli/core/models/getcostunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`GetUsageUnauthorizedError`](./src/friendli/core/models/getusageunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
 * [`ListDedicatedComputeTypesUnauthorizedError`](./src/friendli/core/models/listdedicatedcomputetypesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
 * [`CreateDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/creatededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
 * [`ListDedicatedEndpointsUnauthorizedError`](./src/friendli/core/models/listdedicatedendpointsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
@@ -631,6 +633,8 @@ with SyncFriendli(
 * [`WakeDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/wakededicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
 * [`StopDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/stopdedicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
 * [`StartDedicatedEndpointUnauthorizedError`](./src/friendli/core/models/startdedicatedendpointunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 62 methods.*
+* [`GetCostForbiddenError`](./src/friendli/core/models/getcostforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`GetUsageForbiddenError`](./src/friendli/core/models/getusageforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
 * [`ListDedicatedComputeTypesForbiddenError`](./src/friendli/core/models/listdedicatedcomputetypesforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
 * [`CreateDedicatedEndpointForbiddenError`](./src/friendli/core/models/creatededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
 * [`ListDedicatedEndpointsForbiddenError`](./src/friendli/core/models/listdedicatedendpointsforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
@@ -648,6 +652,8 @@ with SyncFriendli(
 * [`WakeDedicatedEndpointForbiddenError`](./src/friendli/core/models/wakededicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
 * [`StopDedicatedEndpointForbiddenError`](./src/friendli/core/models/stopdedicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
 * [`StartDedicatedEndpointForbiddenError`](./src/friendli/core/models/startdedicatedendpointforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 62 methods.*
+* [`GetCostNotFoundError`](./src/friendli/core/models/getcostnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
+* [`GetUsageNotFoundError`](./src/friendli/core/models/getusagenotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
 * [`ListDedicatedComputeTypesNotFoundError`](./src/friendli/core/models/listdedicatedcomputetypesnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
 * [`CreateDedicatedEndpointNotFoundError`](./src/friendli/core/models/creatededicatedendpointnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
 * [`ListDedicatedEndpointsNotFoundError`](./src/friendli/core/models/listdedicatedendpointsnotfounderror.py): Not Found. Status code `404`. Applicable to 1 of 62 methods.*
@@ -671,7 +677,19 @@ with SyncFriendli(
 * [`SleepDedicatedEndpointConflictError`](./src/friendli/core/models/sleepdedicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
 * [`WakeDedicatedEndpointConflictError`](./src/friendli/core/models/wakededicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
 * [`StartDedicatedEndpointConflictError`](./src/friendli/core/models/startdedicatedendpointconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 62 methods.*
+* [`GetCostUnprocessableEntityError`](./src/friendli/core/models/getcostunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`GetUsageUnprocessableEntityError`](./src/friendli/core/models/getusageunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
 * [`HTTPValidationError`](./src/friendli/core/models/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedComputeTypesUnprocessableEntityError`](./src/friendli/core/models/listdedicatedcomputetypesunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`CreateDedicatedEndpointUnprocessableEntityError`](./src/friendli/core/models/creatededicatedendpointunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointsUnprocessableEntityError`](./src/friendli/core/models/listdedicatedendpointsunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointUnprocessableEntityError`](./src/friendli/core/models/updatededicatedendpointunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointReplicasUnprocessableEntityError`](./src/friendli/core/models/listdedicatedendpointreplicasunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`UpdateDedicatedEndpointPolicyUnprocessableEntityError`](./src/friendli/core/models/updatededicatedendpointpolicyunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`RenameDedicatedEndpointUnprocessableEntityError`](./src/friendli/core/models/renamededicatedendpointunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`ListDedicatedEndpointVersionsUnprocessableEntityError`](./src/friendli/core/models/listdedicatedendpointversionsunprocessableentityerror.py): Unprocessable Entity. Status code `422`. Applicable to 1 of 62 methods.*
+* [`GetCostTooManyRequestsError`](./src/friendli/core/models/getcosttoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
+* [`GetUsageTooManyRequestsError`](./src/friendli/core/models/getusagetoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
 * [`CreateDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/creatededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
 * [`UpdateDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/updatededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*
 * [`DeleteDedicatedEndpointTooManyRequestsError`](./src/friendli/core/models/deletededicatedendpointtoomanyrequestserror.py): Too Many Requests. Status code `429`. Applicable to 1 of 62 methods.*

@@ -80,6 +80,28 @@ class ListDedicatedEndpointReplicasRequest(BaseModel):
         return m
 
 
+class ListDedicatedEndpointReplicasUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class ListDedicatedEndpointReplicasUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: ListDedicatedEndpointReplicasUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: ListDedicatedEndpointReplicasUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class ListDedicatedEndpointReplicasNotFoundErrorData(BaseModel):
     error: ErrorObject
 

@@ -3,7 +3,7 @@
 import abc
 from collections.abc import Iterable, Mapping
 from datetime import datetime
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from friendli.core import models as models_
 from friendli.core import utils
@@ -39,7 +39,7 @@ class SyncUsage(BaseUsage, SyncSDK):
         server_url: str | None = None,
         timeout_ms: int | None = None,
         http_headers: Mapping[str, str] | None = None,
-    ) -> models_.UsageResponse:
+    ) -> models_.GetUsageResponse:
         """Get usage details for the team.
 
         :param start_time: RFC 3339 timestamp in UTC. Must be within the past 365 days and align with the selected `bucket_width` (e.g., 11:05:00Z for 5m, 11:00:00Z for 1h).
@@ -61,8 +61,8 @@ class SyncUsage(BaseUsage, SyncSDK):
         :param models: Return only usage for the listed Model APIs and Dedicated Endpoints. Values are model IDs, endpoint IDs, or a mix.
         :param user_ids: Return only usage for these users.
         :param product_types: Return only usage for the specified product types. Supported fields include `model_apis`, `dedicated_endpoints` and any combination of them.
-        :param gpu_types: Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 400.
-        :param capacity_types: Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 400.
+        :param gpu_types: Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 422.
+        :param capacity_types: Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 422.
         :param x_friendli_team: ID of team to run requests as (optional parameter).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -149,9 +149,38 @@ class SyncUsage(BaseUsage, SyncSDK):
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
             retry_config=retry_config,
         )
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models_.UsageResponse, http_res)
-        if utils.match_response(http_res, ["400", "403", "422", "429", "4XX"], "*"):
+            return models_.GetUsageResponse(
+                result=unmarshal_json_response(models_.UsageResponse, http_res),
+                headers={},
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageUnauthorizedErrorData, http_res
+            )
+            raise models_.GetUsageUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageForbiddenErrorData, http_res
+            )
+            raise models_.GetUsageForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageNotFoundErrorData, http_res
+            )
+            raise models_.GetUsageNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageUnprocessableEntityErrorData, http_res
+            )
+            raise models_.GetUsageUnprocessableEntityError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageTooManyRequestsErrorData, http_res
+            )
+            raise models_.GetUsageTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models_.SDKError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -180,7 +209,7 @@ class AsyncUsage(BaseUsage, AsyncSDK):
         server_url: str | None = None,
         timeout_ms: int | None = None,
         http_headers: Mapping[str, str] | None = None,
-    ) -> models_.UsageResponse:
+    ) -> models_.GetUsageResponse:
         """Get usage details for the team.
 
         :param start_time: RFC 3339 timestamp in UTC. Must be within the past 365 days and align with the selected `bucket_width` (e.g., 11:05:00Z for 5m, 11:00:00Z for 1h).
@@ -202,8 +231,8 @@ class AsyncUsage(BaseUsage, AsyncSDK):
         :param models: Return only usage for the listed Model APIs and Dedicated Endpoints. Values are model IDs, endpoint IDs, or a mix.
         :param user_ids: Return only usage for these users.
         :param product_types: Return only usage for the specified product types. Supported fields include `model_apis`, `dedicated_endpoints` and any combination of them.
-        :param gpu_types: Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 400.
-        :param capacity_types: Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 400.
+        :param gpu_types: Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 422.
+        :param capacity_types: Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 422.
         :param x_friendli_team: ID of team to run requests as (optional parameter).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -290,9 +319,38 @@ class AsyncUsage(BaseUsage, AsyncSDK):
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
             retry_config=retry_config,
         )
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models_.UsageResponse, http_res)
-        if utils.match_response(http_res, ["400", "403", "422", "429", "4XX"], "*"):
+            return models_.GetUsageResponse(
+                result=unmarshal_json_response(models_.UsageResponse, http_res),
+                headers={},
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageUnauthorizedErrorData, http_res
+            )
+            raise models_.GetUsageUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageForbiddenErrorData, http_res
+            )
+            raise models_.GetUsageForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageNotFoundErrorData, http_res
+            )
+            raise models_.GetUsageNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageUnprocessableEntityErrorData, http_res
+            )
+            raise models_.GetUsageUnprocessableEntityError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                models_.GetUsageTooManyRequestsErrorData, http_res
+            )
+            raise models_.GetUsageTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models_.SDKError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

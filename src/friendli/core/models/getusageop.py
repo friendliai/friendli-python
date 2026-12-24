@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Annotated, List, NotRequired, Optional
+from typing import Annotated, Dict, List, NotRequired, Optional
 
+import httpx
 import pydantic
 from pydantic import model_serializer
 from typing_extensions import TypedDict
 
+from friendli.core.models import FriendliCoreError
 from friendli.core.types import (
     UNSET_SENTINEL,
     BaseModel,
@@ -19,9 +22,11 @@ from friendli.core.types.basemodel import current_filtered_dump
 from friendli.core.utils import FieldMetadata, HeaderMetadata, QueryParamMetadata
 
 from .capacitytype import CapacityType
+from .errorobject import ErrorObject
 from .producttype import ProductType
 from .usagebucketwidth import UsageBucketWidth
 from .usagegroupby import UsageGroupBy
+from .usageresponse import UsageResponse, UsageResponseTypedDict
 
 
 class GetUsageRequestTypedDict(TypedDict):
@@ -44,9 +49,9 @@ class GetUsageRequestTypedDict(TypedDict):
     product_types: NotRequired[list[ProductType]]
     "Return only usage for the specified product types. Supported fields include `model_apis`, `dedicated_endpoints` and any combination of them."
     gpu_types: NotRequired[list[str]]
-    "Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 400."
+    "Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 422."
     capacity_types: NotRequired[list[CapacityType]]
-    "Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 400."
+    "Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 422."
     x_friendli_team: NotRequired[str]
     "ID of team to run requests as (optional parameter)."
 
@@ -97,12 +102,12 @@ class GetUsageRequest(BaseModel):
         list[str] | None,
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    "Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 400."
+    "Return only usage for the specified GPU types. When this filter is given, `gpu_usage` and `reserved_gpu_usage` will be provided if present; request, token, and audio usage fields are omitted. Combining `gpu_types` with `product_types=model_apis` is rejected with HTTP 422."
     capacity_types: Annotated[
         list[CapacityType] | None,
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    "Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 400."
+    "Return only usage for the specified capacity types. Supported fields include `reservation` only. When this filter is given, only `reserved_gpu_usage` will be provided; `gpu_usage`, request, token, and audio usage fields are omitted. Combining `capacity_types` with `product_types=model_apis` is rejected with HTTP 422."
     x_friendli_team: Annotated[
         str | None,
         pydantic.Field(alias="X-Friendli-Team"),
@@ -142,3 +147,123 @@ class GetUsageRequest(BaseModel):
                 if val is not None or k not in optional_fields:
                     m[k] = val
         return m
+
+
+class GetUsageTooManyRequestsErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetUsageTooManyRequestsError(FriendliCoreError):
+    """Too Many Requests"""
+
+    data: GetUsageTooManyRequestsErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetUsageTooManyRequestsErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetUsageUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetUsageUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: GetUsageUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetUsageUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetUsageNotFoundErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetUsageNotFoundError(FriendliCoreError):
+    """Not Found"""
+
+    data: GetUsageNotFoundErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetUsageNotFoundErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetUsageForbiddenErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetUsageForbiddenError(FriendliCoreError):
+    """Forbidden"""
+
+    data: GetUsageForbiddenErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetUsageForbiddenErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetUsageUnauthorizedErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetUsageUnauthorizedError(FriendliCoreError):
+    """Unauthorized"""
+
+    data: GetUsageUnauthorizedErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetUsageUnauthorizedErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetUsageResponseTypedDict(TypedDict):
+    headers: dict[str, list[str]]
+    result: UsageResponseTypedDict
+
+
+class GetUsageResponse(BaseModel):
+    headers: dict[str, list[str]]
+    result: UsageResponse
