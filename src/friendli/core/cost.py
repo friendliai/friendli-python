@@ -3,7 +3,7 @@
 import abc
 from collections.abc import Mapping
 from datetime import datetime
-from typing import Optional
+from typing import Any, Optional
 
 from friendli.core import models, utils
 from friendli.core._hooks import HookContext
@@ -33,7 +33,7 @@ class SyncCost(BaseCost, SyncSDK):
         server_url: str | None = None,
         timeout_ms: int | None = None,
         http_headers: Mapping[str, str] | None = None,
-    ) -> models.CostResponse:
+    ) -> models.GetCostResponse:
         """SyncCost
 
         Get cost details for the team.
@@ -121,9 +121,38 @@ class SyncCost(BaseCost, SyncSDK):
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
             retry_config=retry_config,
         )
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CostResponse, http_res)
-        if utils.match_response(http_res, ["403", "422", "429", "4XX"], "*"):
+            return models.GetCostResponse(
+                result=unmarshal_json_response(models.CostResponse, http_res),
+                headers={},
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostUnauthorizedErrorData, http_res
+            )
+            raise models.GetCostUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostForbiddenErrorData, http_res
+            )
+            raise models.GetCostForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostNotFoundErrorData, http_res
+            )
+            raise models.GetCostNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostUnprocessableEntityErrorData, http_res
+            )
+            raise models.GetCostUnprocessableEntityError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostTooManyRequestsErrorData, http_res
+            )
+            raise models.GetCostTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.SDKError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -147,7 +176,7 @@ class AsyncCost(BaseCost, AsyncSDK):
         server_url: str | None = None,
         timeout_ms: int | None = None,
         http_headers: Mapping[str, str] | None = None,
-    ) -> models.CostResponse:
+    ) -> models.GetCostResponse:
         """AsyncCost
 
         Get cost details for the team.
@@ -235,9 +264,38 @@ class AsyncCost(BaseCost, AsyncSDK):
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
             retry_config=retry_config,
         )
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.CostResponse, http_res)
-        if utils.match_response(http_res, ["403", "422", "429", "4XX"], "*"):
+            return models.GetCostResponse(
+                result=unmarshal_json_response(models.CostResponse, http_res),
+                headers={},
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostUnauthorizedErrorData, http_res
+            )
+            raise models.GetCostUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostForbiddenErrorData, http_res
+            )
+            raise models.GetCostForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostNotFoundErrorData, http_res
+            )
+            raise models.GetCostNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostUnprocessableEntityErrorData, http_res
+            )
+            raise models.GetCostUnprocessableEntityError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                models.GetCostTooManyRequestsErrorData, http_res
+            )
+            raise models.GetCostTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.SDKError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

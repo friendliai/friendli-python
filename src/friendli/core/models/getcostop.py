@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Annotated, NotRequired, Optional
+from typing import Annotated, Dict, List, NotRequired, Optional
 
+import httpx
 import pydantic
 from pydantic import model_serializer
 from typing_extensions import TypedDict
 
+from friendli.core.models import FriendliCoreError
 from friendli.core.types import (
     UNSET_SENTINEL,
     BaseModel,
@@ -20,6 +23,8 @@ from friendli.core.utils import FieldMetadata, HeaderMetadata, QueryParamMetadat
 
 from .costbucketwidth import CostBucketWidth
 from .costgroupby import CostGroupBy
+from .costresponse import CostResponse, CostResponseTypedDict
+from .errorobject import ErrorObject
 
 
 class GetCostRequestTypedDict(TypedDict):
@@ -94,3 +99,123 @@ class GetCostRequest(BaseModel):
                 if val is not None or k not in optional_fields:
                     m[k] = val
         return m
+
+
+class GetCostTooManyRequestsErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetCostTooManyRequestsError(FriendliCoreError):
+    """Too Many Requests"""
+
+    data: GetCostTooManyRequestsErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetCostTooManyRequestsErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetCostUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetCostUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: GetCostUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetCostUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetCostNotFoundErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetCostNotFoundError(FriendliCoreError):
+    """Not Found"""
+
+    data: GetCostNotFoundErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetCostNotFoundErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetCostForbiddenErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetCostForbiddenError(FriendliCoreError):
+    """Forbidden"""
+
+    data: GetCostForbiddenErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetCostForbiddenErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetCostUnauthorizedErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class GetCostUnauthorizedError(FriendliCoreError):
+    """Unauthorized"""
+
+    data: GetCostUnauthorizedErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: GetCostUnauthorizedErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
+class GetCostResponseTypedDict(TypedDict):
+    headers: dict[str, list[str]]
+    result: CostResponseTypedDict
+
+
+class GetCostResponse(BaseModel):
+    headers: dict[str, list[str]]
+    result: CostResponse
