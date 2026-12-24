@@ -40,6 +40,28 @@ class CreateDedicatedEndpointTooManyRequestsError(FriendliCoreError):
         object.__setattr__(self, "data", data)
 
 
+class CreateDedicatedEndpointUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class CreateDedicatedEndpointUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: CreateDedicatedEndpointUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: CreateDedicatedEndpointUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class CreateDedicatedEndpointNotFoundErrorData(BaseModel):
     error: ErrorObject
 

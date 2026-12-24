@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 37076cef-26b6-4da9-bb49-e710061cab77
 management:
-  docChecksum: 6a26b964e0a7359ba28db7d2700adcc2
+  docChecksum: 12583f9feddc061a89a12e1b653359d5
   docVersion: 0.1.0
-  speakeasyVersion: 1.814.4
-  generationVersion: 2.973.3
-  releaseVersion: 0.16.8
-  configChecksum: bba70f55faa49e0ede4dd59040d23c3f
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.16.10
+  configChecksum: 09d730b940d101467379f44125100476
   repoURL: https://github.com/friendliai/friendli-python.git
   installationURL: https://github.com/friendliai/friendli-python.git
   published: true
 persistentEdits:
-  generation_id: f2f17aaa-d5bf-4b29-a98f-8f3e9df9a0c0
-  pristine_commit_hash: 364d646d09fdcd7b9876e297ef1a0dc255ae5280
-  pristine_tree_hash: 31a7133c9f442a2d706f0226f15b77e442b20f14
+  generation_id: b707b3b9-0dcb-4df3-b20a-28d1ecad6e84
+  pristine_commit_hash: cbd0615100d83014fb29f3f71a8ee4d10c502485
+  pristine_tree_hash: 00bc7da916d2dd7d9c0ef4fc47efdb98d258609b
 features:
   python:
     acceptHeaders: 3.0.0
@@ -529,6 +529,10 @@ trackedFiles:
     id: 288079dad861
     last_write_checksum: sha1:fc3b219747d2e7f6c24f12f22bb4cf60910b83f8
     pristine_git_object: 9309fb203f5999dcb5be61674a757fa4018a27e8
+  docs/models/creatededicatedendpointunprocessableentityerror.md:
+    id: d32b938d9d84
+    last_write_checksum: sha1:576879549056fa548eff279a1e80f343361d24ad
+    pristine_git_object: 2e3cd5279abb352ef07fbb3ccdef2d644e101ce2
   docs/models/data.md:
     id: 9a31987caf78
     last_write_checksum: sha1:880c80d35384e916ff2e10558b7c3a204f7723eb
@@ -1011,8 +1015,8 @@ trackedFiles:
     pristine_git_object: 31acb46912c43cbc6ee6bd81001ec1ff3377ff1f
   docs/models/errorobject.md:
     id: 47e4e33d6772
-    last_write_checksum: sha1:f89c5fda18f2363353f5ecffb332ff2967ead58e
-    pristine_git_object: 2476feff1d9b1483d0e1f6315f9f6214ebb40ed5
+    last_write_checksum: sha1:762858485f65d80950d9a7b208497f52f60f2798
+    pristine_git_object: 1c3ad5d75abec1ee84f657c414318a94523c73dd
   docs/models/function.md:
     id: 416a80fba031
     last_write_checksum: sha1:6e19b5b31a40c11ea73f3b8e0573e8dcf1c09733
@@ -1025,10 +1029,34 @@ trackedFiles:
     id: b12e8956244b
     last_write_checksum: sha1:75f2428fbb543cda96ee6108fad176c984bb0f77
     pristine_git_object: 1f61b5997aa6a5c3aa9d1aa7fb3b8e11b55f9d09
+  docs/models/getcostforbiddenerror.md:
+    id: 6ee2aade9dc9
+    last_write_checksum: sha1:0d3a06d3ea22246aecb07e03847d6862dda45c4d
+    pristine_git_object: e44f617e0db74c0a96356d06b34e68ea74135984
+  docs/models/getcostnotfounderror.md:
+    id: 6a411edac413
+    last_write_checksum: sha1:44d8be793ebb8dba04c31df859bf1fe03bca1981
+    pristine_git_object: 67bb0edbca4b1ef04d949555c655a6619c28eeb9
   docs/models/getcostrequest.md:
     id: 21ebc75ec3f1
     last_write_checksum: sha1:7a702252a6287be195301fac050e87a0e70ecfcf
     pristine_git_object: 4109e79f195dd70e495ea03d55ac414efe619047
+  docs/models/getcostresponse.md:
+    id: e746aee80897
+    last_write_checksum: sha1:8837a22d1f919cee76ed95d54c3c00a5544095fe
+    pristine_git_object: 3a31beb2902cbddfd02687cdcd9b863bef0b28d8
+  docs/models/getcosttoomanyrequestserror.md:
+    id: 849b640b92b7
+    last_write_checksum: sha1:5b9b5487e636c7ec0400e01aba65e73a7a22e730
+    pristine_git_object: 3efa6f0022e9b57b38bde1cd7f5d8513ab440eec
+  docs/models/getcostunauthorizederror.md:
+    id: bb5bef0bdd7d
+    last_write_checksum: sha1:a1fc2aa3665ef2a32176c8e0880efafd213ba0c6
+    pristine_git_object: 461f4be0f0bd143f7e84044800312baa69956d99
+  docs/models/getcostunprocessableentityerror.md:
+    id: e1d01b8f43b7
+    last_write_checksum: sha1:bfc68b1ab49e99beef775087bcc5ae92caba9452
+    pristine_git_object: 6b89bb851d9af1738e533f3436c8e9b74c24dc5f
   docs/models/getdedicatedendpointforbiddenerror.md:
     id: 55df8bf1cab4
     last_write_checksum: sha1:f3a349924ee1cfe95477116d3472501b61cdcbb0
@@ -1061,10 +1089,34 @@ trackedFiles:
     id: f942d31f1eee
     last_write_checksum: sha1:b2f8aa18901d80ccb0f93e5db060e178328ab424
     pristine_git_object: b0647fded2a973e3049c14f6be6294e34679fcb6
+  docs/models/getusageforbiddenerror.md:
+    id: 28fa7517e462
+    last_write_checksum: sha1:baf0ab7f8186163c8e2070fed3cb64196f178eb5
+    pristine_git_object: 4ae4221e6c007ffeeb51c4b96f4c3a030abb4ef9
+  docs/models/getusagenotfounderror.md:
+    id: fb29fb77f016
+    last_write_checksum: sha1:f7ac6b166ab9eeee4dd66abed808985a55bb1022
+    pristine_git_object: 838165ab4578a56d5e82e720e6e1d401d0b2764f
   docs/models/getusagerequest.md:
     id: 4b036d5ff8b4
-    last_write_checksum: sha1:7747eca091b69b938c7250fe4a9c9bc914b697fa
-    pristine_git_object: 2680324fae5d9f296d2aae9e57353ce6116f7fde
+    last_write_checksum: sha1:0fa269951ba7bb7aef050a714c6817ed8aa6b5eb
+    pristine_git_object: 9ed09788d7c179d15011e2d72f942f373d7e4d28
+  docs/models/getusageresponse.md:
+    id: dd155dfb374e
+    last_write_checksum: sha1:adbc1aa402d5ea8378122f2083b500d5f52453c2
+    pristine_git_object: 9349bb012f67a33bac7b630f6fbf007bf8452513
+  docs/models/getusagetoomanyrequestserror.md:
+    id: a738e7d56475
+    last_write_checksum: sha1:67ea128ef27635e85dcfe00aea21853bd5a6d988
+    pristine_git_object: 429a334d3cbd0621d34401b10930e73793860bd9
+  docs/models/getusageunauthorizederror.md:
+    id: 9722e1689ebd
+    last_write_checksum: sha1:d03def7db60c3c8645346a9fddda87368a28a0b6
+    pristine_git_object: d2b567aa046d5c14e52a89883764a797313c409d
+  docs/models/getusageunprocessableentityerror.md:
+    id: bc9ad72639bc
+    last_write_checksum: sha1:ae7d9f4639e75b3412fbb74d5e3db19bc2a32576
+    pristine_git_object: ee7db59f9184ec431aefaf2133359cbe7b8bde56
   docs/models/httpvalidationerror.md:
     id: a211c095f2ac
     last_write_checksum: sha1:277a46811144643262651853dc6176d21b33573e
@@ -1117,6 +1169,10 @@ trackedFiles:
     id: a18b1c1a0df6
     last_write_checksum: sha1:b9480965eec9d019ac9a78ffcfa41ded8526ddec
     pristine_git_object: 05ab14e4c99d44a76837f7db3fda43be58acf625
+  docs/models/listdedicatedcomputetypesunprocessableentityerror.md:
+    id: 6a0748b2545c
+    last_write_checksum: sha1:890e389eb8ec36800f7f87f5ef2dee513d837ce4
+    pristine_git_object: 47d0da41d3da9d9cc5db9ba4bc2eb04dbbc04af1
   docs/models/listdedicatedendpointreplicasforbiddenerror.md:
     id: a047897ff41a
     last_write_checksum: sha1:7e92eee09b69e8870b4d8cf657dbab737050b1f7
@@ -1137,6 +1193,10 @@ trackedFiles:
     id: 31395df4b7e4
     last_write_checksum: sha1:c01e82bddb6d78d7d6cd2cf8fda463a5cd84e789
     pristine_git_object: a79f3ccc5014f4bac263edf2e7b054d8154daade
+  docs/models/listdedicatedendpointreplicasunprocessableentityerror.md:
+    id: e7c78f7fcfa0
+    last_write_checksum: sha1:c962c07cf1bb48d414abf36587709f6e6a19cff0
+    pristine_git_object: 98ef7e063a307888603d7cdf767dd98273bf1370
   docs/models/listdedicatedendpointsforbiddenerror.md:
     id: 78435709171d
     last_write_checksum: sha1:4bf1ed831935ca4a3ca0a404625452cfc621bed7
@@ -1157,6 +1217,10 @@ trackedFiles:
     id: 3a3a61a05d28
     last_write_checksum: sha1:68ca623acd09045c5fbe7aabacb4c4d4f9f12fac
     pristine_git_object: 3b3bb47265aaf7e39472fca96f5a9474fe559bfc
+  docs/models/listdedicatedendpointsunprocessableentityerror.md:
+    id: 813b4eb8d095
+    last_write_checksum: sha1:5e73a54ae08d47e26e9f904bdd2b72d834962e3f
+    pristine_git_object: b770c3570f3bea4abcf958a23bb45bc6b86d292c
   docs/models/listdedicatedendpointversionsforbiddenerror.md:
     id: 62e1abcfebd8
     last_write_checksum: sha1:ab3c740bb8482f0875ecf437d339e94204be295c
@@ -1177,6 +1241,10 @@ trackedFiles:
     id: 60a227bbf979
     last_write_checksum: sha1:30fc067b60307747ab67148f99c200708953cba7
     pristine_git_object: bc5728632c246e96dc7851f9040582c22ee84ad5
+  docs/models/listdedicatedendpointversionsunprocessableentityerror.md:
+    id: 01baf3fc8793
+    last_write_checksum: sha1:e8d4f3ea7e2dc480a2e7bffa6a6d42cea2d4d1e2
+    pristine_git_object: 7ff362591f78929b6a17104aef3d0aa5935b8f82
   docs/models/loc.md:
     id: b071d5a509cc
     last_write_checksum: sha1:09a04749333ab50ae806c3ac6adcaa90d54df0f1
@@ -1553,6 +1621,10 @@ trackedFiles:
     id: 4bdeff488d29
     last_write_checksum: sha1:63b2340e8d28e85007585018a6b7a7c69f83f530
     pristine_git_object: 11e1c789f7f1aa653c275ae02714bcd7a6014b07
+  docs/models/renamededicatedendpointunprocessableentityerror.md:
+    id: bda13e3f197e
+    last_write_checksum: sha1:6bd166c14d508d95d72f4ef8e3a137106835c49e
+    pristine_git_object: f968f38d019e525316218016509934677d6987ae
   docs/models/requestqueueingpolicy.md:
     id: 09d261f6bbba
     last_write_checksum: sha1:d423ac742048accd43cadfccc4ed5c4d609a1fa9
@@ -1563,8 +1635,8 @@ trackedFiles:
     pristine_git_object: e15970aaa12f1ef3a6489fdf78ca2b8478234a32
   docs/models/requestqueueingpolicyrequestcount.md:
     id: 3287e3408437
-    last_write_checksum: sha1:80183f9125194a099825728cf9727c272b7cfea4
-    pristine_git_object: 97730618a9246a5bf1fcb9499c300efff78bba53
+    last_write_checksum: sha1:07f4802ee751e3ec3248a0d0e3cbac3cab6b2b28
+    pristine_git_object: bbcb50f7dbb63e0c8d4135cf7445f246f92ff3a8
   docs/models/requestqueueingpolicytypeoff.md:
     id: 29c0c77b700c
     last_write_checksum: sha1:fedbba73d9a99767b4cdc086dc26e60a8e9d69f2
@@ -1583,8 +1655,8 @@ trackedFiles:
     pristine_git_object: 3d9e2b1881640337c7c08661b2dfee340deb7fe3
   docs/models/requestqueueingpolicyversionrequestcount.md:
     id: dcf01e402fdb
-    last_write_checksum: sha1:52dde462a0da47a5e26db50675a3a32e4af8cddc
-    pristine_git_object: 3536d7772c70691bc43934511794f499760ad68d
+    last_write_checksum: sha1:20ab4b3ae90e5edad99c6f966050fb8be36ed8c7
+    pristine_git_object: a58750eba0061cfac130708f66dddaabd983f3b9
   docs/models/requestqueueingpolicyversiontypeoff.md:
     id: 07f66343ea82
     last_write_checksum: sha1:2e97838cec92e510dd853a0fb17ee992ef6060c4
@@ -2433,6 +2505,10 @@ trackedFiles:
     id: bf0a725e0a44
     last_write_checksum: sha1:1c61271fb6faea1e51ac427d413eb88660dc25fe
     pristine_git_object: 9f57611a50f678c68fb864b1289dcdeb61dd7e7d
+  docs/models/updatededicatedendpointpolicyunprocessableentityerror.md:
+    id: 12363ec42c27
+    last_write_checksum: sha1:8b7ad62e5b881269c9e643a3b0412b75116b509c
+    pristine_git_object: a6a87ea970d48a223d5075df26cd02f9fe6fa38a
   docs/models/updatededicatedendpointrequest.md:
     id: 38b7efea7600
     last_write_checksum: sha1:59072d411e776e0d5f017da1e46f806eeb92c2ad
@@ -2449,6 +2525,10 @@ trackedFiles:
     id: 8b3644489079
     last_write_checksum: sha1:5614571ed1092f22f9a2febf6a37230fe32b1b40
     pristine_git_object: 6a8cc9f828f1ab12a5076602972068fdef51800b
+  docs/models/updatededicatedendpointunprocessableentityerror.md:
+    id: 6dd680e1819f
+    last_write_checksum: sha1:b4a7ae96eb5aec84fea6d1e0e5484d02a5f6b5c2
+    pristine_git_object: 12a19367a527bc79d190bf17da06d0ddbc11094a
   docs/models/urlimageitem.md:
     id: bdfe4913e2c8
     last_write_checksum: sha1:82ce75716a0b5d505921117c96fac85bf97c3a52
@@ -2567,8 +2647,8 @@ trackedFiles:
     pristine_git_object: ff08f8f1c61a66eebdf8f6278d8cc1800d82c5b2
   docs/sdks/cost/README.md:
     id: ac8758df1c10
-    last_write_checksum: sha1:a848b5e713a899f4e96035d4989f9e74c38935aa
-    pristine_git_object: 1e072b6fe194e036d2e5650af097f58a66547df4
+    last_write_checksum: sha1:cb292491e93cc273c92bce450f1a253f15d13019
+    pristine_git_object: a94e6e32842002263337561030c77e3b152f6829
   docs/sdks/dedicatedaudio/README.md:
     id: 614ad41bd975
     last_write_checksum: sha1:bf355aaf4f1f9ee92ef97af0102176b3269cb150
@@ -2615,8 +2695,8 @@ trackedFiles:
     pristine_git_object: 64545208da15b30c4d2a226b4885e2e8f7c22e7d
   docs/sdks/endpointv1/README.md:
     id: 9d708e4ffa66
-    last_write_checksum: sha1:6667ae787fa0dc1fe5f35115300cf935c6ef4371
-    pristine_git_object: 26a810bd4e9a6ace3604dde75caf53b502849af9
+    last_write_checksum: sha1:3ee3174e071ac748f4616c98759357899c1788b4
+    pristine_git_object: 6328b48516c5525effa2d7c525aa23bdba12fafd
   docs/sdks/model/README.md:
     id: d63b49a9d406
     last_write_checksum: sha1:d2b947f12b67b817d5cd5a3637f4216cd4ed5513
@@ -2651,8 +2731,8 @@ trackedFiles:
     pristine_git_object: 37ae743cbfe690a22c23c5f1b871efa5f0a7f35f
   docs/sdks/usage/README.md:
     id: 631af2d7ce26
-    last_write_checksum: sha1:9c94c935f8da4b897ba906ac7fad9c813a5adcf2
-    pristine_git_object: b79df2817ce0496292c8133f8cca593ee0538110
+    last_write_checksum: sha1:9b1d9bdf0948339a4c4f94cbfeaf9c72e9c8ea72
+    pristine_git_object: 063614b2f04958968b9c349b1cc8762bfa42c24b
   py.typed:
     id: 258c3ed47ae4
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
@@ -2679,8 +2759,8 @@ trackedFiles:
     pristine_git_object: 9f34572c5bbbd5dc42e57412b0c83917d3c2c9d7
   src/friendli_core/_version.py:
     id: 0b237f54276c
-    last_write_checksum: sha1:6a4f8c3ecf7d34f660eee2878f62186b2cf4b339
-    pristine_git_object: 8f0ab2260fbef399471399eb9150a80f7b805af0
+    last_write_checksum: sha1:e2ed35b8287294b7f7ef8b4afbb4c7e38ba3f2ed
+    pristine_git_object: 90544c290e8dd1fe362f01482c9944e2cdf58b8a
   src/friendli_core/basesdk.py:
     id: 879235d6bd9e
     last_write_checksum: sha1:a69c546b688c53422613c2625df0ff020c380940
@@ -2723,8 +2803,8 @@ trackedFiles:
     pristine_git_object: 7881465db0f5ff488c67b6cbc2710fb8f329e65c
   src/friendli_core/cost.py:
     id: 351c82e2c891
-    last_write_checksum: sha1:bdb44c32d618ca69f403ca207fbeb4eca0b85177
-    pristine_git_object: 3ba17891b3013567e6e9032a98ba7e1503993898
+    last_write_checksum: sha1:96511184a6b30d0dc338a1d962b72652863bf670
+    pristine_git_object: baed1b2c237da7ba3a24e49609c7437e6019a417
   src/friendli_core/dedicated.py:
     id: 8ba62a432b8b
     last_write_checksum: sha1:a15297d0b66bb7800e00f6818fe58e3ca823739b
@@ -2771,12 +2851,12 @@ trackedFiles:
     pristine_git_object: c0d548f20ee1866c27db9dcb9ad19e023be78b7b
   src/friendli_core/endpoint.py:
     id: a036e98714cb
-    last_write_checksum: sha1:f556caf0948e2a35128db3a843ff0fb070191f4a
-    pristine_git_object: 4e48bac86a64676132b6c22c03589312bf5da95f
+    last_write_checksum: sha1:d07a659568f80c98fbb56d73b889b25ba24d8460
+    pristine_git_object: 558da6d29f930cf6b1501aa8695b5c74f412c05d
   src/friendli_core/endpointv1.py:
     id: a675c47cdbe6
-    last_write_checksum: sha1:ceab307afa1eba912cee93b149be5327ade94d76
-    pristine_git_object: 1882974596e175a963c6664135e78ef08381ae14
+    last_write_checksum: sha1:92e4d7fa071379055cc2abd91a316a3418bad7f6
+    pristine_git_object: 4ab4e7a755d64198fbe922bf72c8e0d64af7f00c
   src/friendli_core/httpclient.py:
     id: 1654f0b5eaa1
     last_write_checksum: sha1:5e55338d6ee9f01ab648cad4380201a8a3da7dd7
@@ -2787,8 +2867,8 @@ trackedFiles:
     pristine_git_object: ca924968b7793e27394afa3ed6b6ae381659897d
   src/friendli_core/models/__init__.py:
     id: f55997085cf3
-    last_write_checksum: sha1:d0930ff6e650213e3c3f4f123b4eb22ef2fdbd3a
-    pristine_git_object: 241341df9b88d6534f2bbeaca7181174959b8a92
+    last_write_checksum: sha1:b0287fea003ff951c9aa3c4f5318f526c9e53341
+    pristine_git_object: d980c14f5e10a49cb0a93a5ecd122c73b33a845e
   src/friendli_core/models/acceleratorrequirement.py:
     id: 87e0bc641d25
     last_write_checksum: sha1:e4a2d7a6572c749da8cae78e99df797b46cab57d
@@ -3067,8 +3147,8 @@ trackedFiles:
     pristine_git_object: 16cf0321ecb8f9d76d593748f9b7defba9e14dc3
   src/friendli_core/models/creatededicatedendpointop.py:
     id: 5b34a784cef5
-    last_write_checksum: sha1:4c6c528d296194079506952c732d5d62d3d35720
-    pristine_git_object: ffbd1e84d6d0eb4e2544fd723afc5b4aa52e3fcb
+    last_write_checksum: sha1:87ac9a382a071f13ac0399d9a3a697afa9da21b4
+    pristine_git_object: 76e7fcacfe02e3d1843a57cbc40d53d2fc52d4f1
   src/friendli_core/models/creatededicatedendpointresponse.py:
     id: abab65a952f4
     last_write_checksum: sha1:ebb7f83acecdbed907ce55525c753f2a90c417be
@@ -3367,8 +3447,8 @@ trackedFiles:
     pristine_git_object: 792ec7a3c16a5f75843ad439737ace2e78d5ad89
   src/friendli_core/models/errorobject.py:
     id: d7806f49bdcb
-    last_write_checksum: sha1:da1cd8304a642cfff2c5ae0f89e74bd7c008e21a
-    pristine_git_object: e95dad10c967ceb3c0532ecfea3dc7ab9305f2e5
+    last_write_checksum: sha1:1803e8b55aeba3ea060ca4827cd6b33abcc979ba
+    pristine_git_object: cfababe0d22a9e2b826c366b4d7dbed9fd7d5540
   src/friendli_core/models/friendlicoreerror.py:
     id: 4cd094cc046d
     last_write_checksum: sha1:be276eecf20a483e65f0460e294741b5326f2f64
@@ -3387,8 +3467,8 @@ trackedFiles:
     pristine_git_object: 2d1bbc5e029796078ad834e2a3ae7e936f381953
   src/friendli_core/models/getcostop.py:
     id: 2d15f5f5f3aa
-    last_write_checksum: sha1:1f9353d7c05ccdbe565fb66ca19f8252b72874f3
-    pristine_git_object: 448d510f7fb1f8b88c6e8253787ccd2f08ef7d3b
+    last_write_checksum: sha1:733ad1c5b8d12922b2073d51e7630c3146981dbf
+    pristine_git_object: 8d44901830f7cdc1676c90da467311ecb7ddb5e5
   src/friendli_core/models/getdedicatedendpointop.py:
     id: 5089b16a3faa
     last_write_checksum: sha1:8e6d2b4585179e930e678401e89ebade6b72beaa
@@ -3399,8 +3479,8 @@ trackedFiles:
     pristine_git_object: 12bc1e0fc2af7c50cff48650f278a138e6ad4f6a
   src/friendli_core/models/getusageop.py:
     id: 5e600e50bdc6
-    last_write_checksum: sha1:08f267d47180324c6c3d6994fbad4453a870fd9f
-    pristine_git_object: 59dda6f67ec0011671aa6c90c5a6d5f80185c606
+    last_write_checksum: sha1:930233ce8b3f591f161214754a8cd85eb721ea78
+    pristine_git_object: 28e144847bf4298d9c0d2bb185c1211baa54642b
   src/friendli_core/models/httpvalidationerror.py:
     id: e197198ab3a2
     last_write_checksum: sha1:dcf67bdd6ae91761b56e761e88849351a09ad23b
@@ -3431,20 +3511,20 @@ trackedFiles:
     pristine_git_object: 34c42b0814246f5adeae785ee39c2f56453c6fc0
   src/friendli_core/models/listdedicatedcomputetypesop.py:
     id: da35fe1e21e3
-    last_write_checksum: sha1:fe22ce4888e791a42e34fd82bfa71240dcd4c9b1
-    pristine_git_object: ea675204557cfb07f3663edc676002d4a9436e51
+    last_write_checksum: sha1:ddea93eaca508e124f544f4a919d4ac40d518aee
+    pristine_git_object: db8bea56b60e059f5bb7ca22da04ec5105b98974
   src/friendli_core/models/listdedicatedendpointreplicasop.py:
     id: de466cf13610
-    last_write_checksum: sha1:9b71ae8ca931dcf373d967e462bf374bb843dcb8
-    pristine_git_object: 55d26a639db1c88fa507f1117b829553b4815b68
+    last_write_checksum: sha1:3b9f3f5be4a3dccbac212ccaec0f23c3c43e7dd7
+    pristine_git_object: 291778c8b91d35c0cdd0ee6984614023275e1c06
   src/friendli_core/models/listdedicatedendpointsop.py:
     id: e4dd220b9052
-    last_write_checksum: sha1:033c38617cecb0d89ad8e98cb2175d79c690155e
-    pristine_git_object: fcd514768472f6c6fc0b2533679ba17145925b09
+    last_write_checksum: sha1:5da34e0951c55a7266d068be0238735b52538584
+    pristine_git_object: 39be4af6cd10cf3cd1348e5b18e261ff52079b0e
   src/friendli_core/models/listdedicatedendpointversionsop.py:
     id: f0cfa6093b44
-    last_write_checksum: sha1:b5532e155c7785b41f95d21efdc07e189de44c36
-    pristine_git_object: e0eb60d0f1afbda802c57ee77376ad70eda3cd17
+    last_write_checksum: sha1:a57e97905c0248f1e1323cb1be8c41c7ab626927
+    pristine_git_object: 39636896b6c92a941efd1e355da379846aaaf6cf
   src/friendli_core/models/loggingsettings.py:
     id: 33a8bd38a2c6
     last_write_checksum: sha1:8b7175b4187845b52c00f5be8db1a43ffb226359
@@ -3747,20 +3827,20 @@ trackedFiles:
     pristine_git_object: 75bcc09c678a333d20617cc10eb9c6f36be66665
   src/friendli_core/models/renamededicatedendpointop.py:
     id: c25a752c667b
-    last_write_checksum: sha1:d2fa69786596825607838d44539f3c451b4bb404
-    pristine_git_object: a5b58a1847d868f39acdc57bcd6306b862bb8744
+    last_write_checksum: sha1:5d84726e6fe0822700d3bdc58191bb6b91406887
+    pristine_git_object: e2e0b10f712c7cf2d90c3ebb94ad1ca29a78ee9e
   src/friendli_core/models/renamededicatedendpointresponse.py:
     id: ffe91ff5cc2a
     last_write_checksum: sha1:170be148c401531e1a08306e97142340157a8ab8
     pristine_git_object: c81330d4b6a2e8c6afd7b1c22768b7d265b44f8a
   src/friendli_core/models/requestqueueingpolicy.py:
     id: 4c92d6e7dddc
-    last_write_checksum: sha1:3d5b0f08d54b7126cc0c7fbe4f899412f3156433
-    pristine_git_object: 9ff6f81422af64bed2c51c59c3c85561e7864e37
+    last_write_checksum: sha1:9df46dc357c2a3c6214fba19bd46e3e7e4dfffe5
+    pristine_git_object: 4399487608fa61da79ce4ac9063120c136227f1f
   src/friendli_core/models/requestqueueingpolicyversion.py:
     id: d76e06cb987d
-    last_write_checksum: sha1:73bd6ab31acac66fd2e6bed7ba46510ed6d990c8
-    pristine_git_object: 5cd382ed9c5cac3466d0ff853f5661bacb136dab
+    last_write_checksum: sha1:d7d28804871223f4cd4e6598554a15f35fbe0ce2
+    pristine_git_object: a1be50c6dcc581d58a34f94b3d2f10108142959f
   src/friendli_core/models/responseformat.py:
     id: ccb5e7d94406
     last_write_checksum: sha1:be229805fe1b63196092c973826c205076755a37
@@ -4299,16 +4379,16 @@ trackedFiles:
     pristine_git_object: ff65c5da36aba8e9106f4460cb6c4d75cc5f3bb9
   src/friendli_core/models/updatededicatedendpointop.py:
     id: a0f4c5acdd2f
-    last_write_checksum: sha1:ebaf9d64c16efa3f28d4ded5c8c5324fab278d4b
-    pristine_git_object: 367e88d2587cf3d3b0b88aa2db5dec682952d59a
+    last_write_checksum: sha1:7e4083d715120cdf406ad74f96ad367a5eca10aa
+    pristine_git_object: ff6b5b3e6a719527e1893c85eff48516443d2d6b
   src/friendli_core/models/updatededicatedendpointpolicybody.py:
     id: 72b8d56c81a7
     last_write_checksum: sha1:ada35568e0c78dd2fa3c9aeb19c6da26bc1cdd40
     pristine_git_object: 03ab9593f5c05407721841b019c9283d6706a020
   src/friendli_core/models/updatededicatedendpointpolicyop.py:
     id: ab44dd0e78be
-    last_write_checksum: sha1:d71f9b0a693acc79888527875223b4d70b9ae094
-    pristine_git_object: b60fb3ce2fb4a6f36f46deedc35b7c2f9f30aa40
+    last_write_checksum: sha1:29935fd969b13f2080b93581f32150ee857a3201
+    pristine_git_object: 15ccb54a4dadcdcc3396c507300dffe303e5c106
   src/friendli_core/models/urlimageitem.py:
     id: 060d07663d47
     last_write_checksum: sha1:ff0c94fb5d3095c647acb422ceb340beb5baa250
@@ -4415,8 +4495,8 @@ trackedFiles:
     pristine_git_object: 5ca5fdd558ea6d8d8d39cb9ff7877984fd7d63da
   src/friendli_core/usage.py:
     id: 3eb6a8288193
-    last_write_checksum: sha1:9d09498f9f5e6b1f448e1c78f9fed44f975a26d2
-    pristine_git_object: 2a12f7dd3baea32ab305a5815318da92b1456987
+    last_write_checksum: sha1:fa397b48efef7e76c242bf13a067946885027d9b
+    pristine_git_object: 8870a39b9bf0e05bdc5c7b152fa2fab538c40dc4
   src/friendli_core/utils/__init__.py:
     id: f6d02e430eef
     last_write_checksum: sha1:e6fb1146e02dbccdc147eb3724b57e71568b8391
@@ -5215,6 +5295,106 @@ examples:
       responses:
         "200":
           application/json: {"data": [{"start_time": "2024-05-01T01:35:19.261Z", "end_time": "2026-08-15T23:49:24.537Z", "results": [{"total": "2.709083", "quantity": "0.934167", "unit_price": "290", "line_item": "h100, gpu_time"}]}], "has_more": false}
+        "401":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "403":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "404":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+    invalid_credentials:
+      parameters:
+        query:
+          start_time: "2025-01-05T13:58:42.964Z"
+          end_time: "2024-11-16T21:03:55.862Z"
+          limit: 7
+      responses:
+        "401":
+          application/json: {"error": {"code": "invalid_credentials", "message": "This API key isn't valid. Check the key, or use a different one."}}
+    expired_credentials:
+      parameters:
+        query:
+          start_time: "2026-01-25T22:05:52.211Z"
+          end_time: "2024-05-01T01:35:19.261Z"
+          limit: 7
+      responses:
+        "401":
+          application/json: {"error": {"code": "expired_credentials", "message": "This API key has expired. Use a new API key."}}
+    insufficient_permissions:
+      parameters:
+        query:
+          start_time: "2026-08-15T23:49:24.537Z"
+          end_time: "2026-05-25T17:28:32.017Z"
+          limit: 7
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    user_suspended:
+      parameters:
+        query:
+          start_time: "2025-06-21T00:22:51.780Z"
+          end_time: "2024-04-18T06:13:19.510Z"
+          limit: 7
+      responses:
+        "403":
+          application/json: {"error": {"code": "user_suspended", "message": "Your account is suspended. Contact support@friendli.ai to restore access."}}
+    team_suspended:
+      parameters:
+        query:
+          start_time: "2025-05-19T08:13:36.198Z"
+          end_time: "2026-09-19T07:03:48.239Z"
+          limit: 7
+      responses:
+        "403":
+          application/json: {"error": {"code": "team_suspended", "message": "Your team is suspended. Contact support@friendli.ai to restore access."}}
+    team_unpaid_balance:
+      parameters:
+        query:
+          start_time: "2024-05-16T16:58:51.048Z"
+          end_time: "2024-01-01T14:59:02.679Z"
+          limit: 7
+      responses:
+        "403":
+          application/json: {"error": {"code": "team_unpaid_balance", "message": "Your team has an unpaid balance. Pay the balance to restore access."}}
+    team_insufficient_credits:
+      parameters:
+        query:
+          start_time: "2024-03-13T03:06:20.383Z"
+          end_time: "2025-07-04T21:51:30.563Z"
+          limit: 7
+      responses:
+        "403":
+          application/json: {"error": {"code": "team_insufficient_credits", "message": "Your team doesn't have enough credits for this request. Purchase credits to continue."}}
+    not_found:
+      parameters:
+        query:
+          start_time: "2026-05-06T02:44:33.627Z"
+          end_time: "2024-08-01T06:28:52.894Z"
+          limit: 7
+      responses:
+        "404":
+          application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    invalid_request:
+      parameters:
+        query:
+          start_time: "2025-02-12T10:28:45.573Z"
+          end_time: "2024-11-29T02:21:41.790Z"
+          limit: 7
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
+    rate_limit_exceeded:
+      parameters:
+        query:
+          start_time: "2026-02-02T10:05:20.238Z"
+          end_time: "2025-09-01T16:52:55.117Z"
+          limit: 7
+      responses:
+        "429":
+          application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
   serverlessResponses:
     Example:
       requestBody:
@@ -5308,6 +5488,96 @@ examples:
       responses:
         "200":
           application/json: {"data": [{"start_time": "2025-06-30T22:53:57.402Z", "end_time": "2025-12-05T14:05:02.445Z", "results": [{"model": "zai-org/GLM-5.2", "user_id": "user_id_123", "num_model_requests": 1200, "input_tokens": 180000, "input_cached_tokens": 45000, "output_tokens": 62000, "gpu_usage": {"a100": 120000, "h100": 80000}, "processed_audio_length_ms": 300000}]}], "has_more": true}
+        "401":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "403":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "404":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "429":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+    invalid_credentials:
+      parameters:
+        query:
+          start_time: "2026-10-24T22:14:33.446Z"
+          end_time: "2024-09-25T19:40:35.742Z"
+      responses:
+        "401":
+          application/json: {"error": {"code": "invalid_credentials", "message": "This API key isn't valid. Check the key, or use a different one."}}
+    expired_credentials:
+      parameters:
+        query:
+          start_time: "2025-04-02T01:51:45.015Z"
+          end_time: "2026-04-23T01:06:52.797Z"
+      responses:
+        "401":
+          application/json: {"error": {"code": "expired_credentials", "message": "This API key has expired. Use a new API key."}}
+    insufficient_permissions:
+      parameters:
+        query:
+          start_time: "2025-06-30T22:53:57.402Z"
+          end_time: "2025-12-05T14:05:02.445Z"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    user_suspended:
+      parameters:
+        query:
+          start_time: "2025-11-18T19:27:31.993Z"
+          end_time: "2026-10-09T19:17:39.802Z"
+      responses:
+        "403":
+          application/json: {"error": {"code": "user_suspended", "message": "Your account is suspended. Contact support@friendli.ai to restore access."}}
+    team_suspended:
+      parameters:
+        query:
+          start_time: "2024-07-23T19:38:58.196Z"
+          end_time: "2025-09-22T22:00:38.287Z"
+      responses:
+        "403":
+          application/json: {"error": {"code": "team_suspended", "message": "Your team is suspended. Contact support@friendli.ai to restore access."}}
+    team_unpaid_balance:
+      parameters:
+        query:
+          start_time: "2026-05-25T17:52:31.516Z"
+          end_time: "2026-08-10T23:58:42.084Z"
+      responses:
+        "403":
+          application/json: {"error": {"code": "team_unpaid_balance", "message": "Your team has an unpaid balance. Pay the balance to restore access."}}
+    team_insufficient_credits:
+      parameters:
+        query:
+          start_time: "2024-11-04T18:57:09.514Z"
+          end_time: "2024-11-01T21:39:27.747Z"
+      responses:
+        "403":
+          application/json: {"error": {"code": "team_insufficient_credits", "message": "Your team doesn't have enough credits for this request. Purchase credits to continue."}}
+    not_found:
+      parameters:
+        query:
+          start_time: "2026-10-12T11:00:11.131Z"
+          end_time: "2024-05-12T03:30:03.998Z"
+      responses:
+        "404":
+          application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    invalid_request:
+      parameters:
+        query:
+          start_time: "2024-03-03T08:44:32.796Z"
+          end_time: "2024-11-30T12:43:55.151Z"
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
+    rate_limit_exceeded:
+      parameters:
+        query:
+          start_time: "2026-11-16T09:04:36.400Z"
+          end_time: "2025-10-08T23:16:08.370Z"
+      responses:
+        "429":
+          application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
   serverlessModels:
     Example:
       responses:
@@ -5370,6 +5640,22 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        query:
+          project_id: "<id>"
+          limit: 25
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        query:
+          project_id: "<id>"
+          limit: 25
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   createDedicatedEndpoint:
     Hugging Face model with autoscaling:
       requestBody:
@@ -5385,6 +5671,8 @@ examples:
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Uploaded model with static scaling:
       requestBody:
         application/json: {"project_id": "project-id", "name": "my-endpoint", "model": {"base": {"type": "UPLOADED", "id": "uploaded-model-id"}}, "compute": {"instance_type_id": "TwD5AqnBSVN0", "kv_cache_offloading": false}, "engine": {"online_quantization": "OFF", "speculative_decoding": {"type": "DRAFT_MODEL"}, "max_batch_sequences": 128, "reasoning_parser": true, "tokenizer": {"skip_special_tokens": true, "add_special_tokens": false}}, "policy": {"scaling": {"type": "STATIC", "replicas": 2}}}
@@ -5398,6 +5686,8 @@ examples:
         "404":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Example:
       requestBody:
@@ -5465,6 +5755,18 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      requestBody:
+        application/json: {"project_id": "<id>", "model": {"base": {"type": "HUGGING_FACE", "repo": "<value>"}}, "compute": {"instance_type_id": "<id>", "kv_cache_offloading": false}, "policy": {"scaling": {"type": "AUTO", "min_replicas": 0, "max_replicas": 1, "cooldown_period_seconds": 300}}}
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      requestBody:
+        application/json: {"project_id": "<id>", "model": {"base": {"type": "HUGGING_FACE", "repo": "<value>"}}, "compute": {"instance_type_id": "<id>", "kv_cache_offloading": false}, "policy": {"scaling": {"type": "AUTO", "min_replicas": 0, "max_replicas": 1, "cooldown_period_seconds": 300}}}
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   listDedicatedEndpoints:
     Example:
       parameters:
@@ -5522,6 +5824,22 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        query:
+          project_id: "<id>"
+          limit: 25
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        query:
+          project_id: "<id>"
+          limit: 25
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   getDedicatedEndpoint:
     Example:
       parameters:
@@ -5572,6 +5890,13 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   updateDedicatedEndpoint:
     Turn features off:
       parameters:
@@ -5592,6 +5917,8 @@ examples:
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Change some engine settings:
       parameters:
         path:
@@ -5611,6 +5938,8 @@ examples:
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Fail if the endpoint changed:
       parameters:
         path:
@@ -5629,6 +5958,8 @@ examples:
         "409":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Example:
       parameters:
@@ -5738,6 +6069,24 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   deleteDedicatedEndpoint:
     invalid_credentials:
       parameters:
@@ -5810,6 +6159,13 @@ examples:
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   checkDedicatedEndpointHealth:
     Example:
       parameters:
@@ -5862,6 +6218,13 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   listDedicatedEndpointReplicas:
     Running:
       parameters:
@@ -5935,6 +6298,24 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+        query:
+          limit: 25
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+        query:
+          limit: 25
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   updateDedicatedEndpointPolicy:
     Change to static scaling:
       parameters:
@@ -5955,6 +6336,8 @@ examples:
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Autoscale and queue requests:
       parameters:
         path:
@@ -5973,6 +6356,8 @@ examples:
         "409":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
         "429":
+          application/json: {"error": {"code": "<value>", "message": "<value>"}}
+        "422":
           application/json: {"error": {"code": "<value>", "message": "<value>"}}
     Example:
       parameters:
@@ -6082,6 +6467,24 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   renameDedicatedEndpoint:
     Example:
       parameters:
@@ -6155,6 +6558,24 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   listDedicatedEndpointVersions:
     Example:
       parameters:
@@ -6219,6 +6640,24 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+        query:
+          limit: 25
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
+    invalid_request:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+        query:
+          limit: 25
+      responses:
+        "422":
+          application/json: {"error": {"code": "invalid_request", "message": "This request isn't valid. Fix it and try again."}}
   getDedicatedEndpointVersion:
     Applied:
       parameters:
@@ -6284,6 +6723,14 @@ examples:
       responses:
         "404":
           application/json: {"error": {"code": "not_found", "message": "This resource isn't available. Check the ID and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+          version_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   applyDedicatedEndpointVersion:
     Example:
       parameters:
@@ -6373,6 +6820,14 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+          version_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   sleepDedicatedEndpoint:
     Example:
       parameters:
@@ -6437,6 +6892,13 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   wakeDedicatedEndpoint:
     Example:
       parameters:
@@ -6522,6 +6984,13 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   stopDedicatedEndpoint:
     Example:
       parameters:
@@ -6579,6 +7048,13 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
   startDedicatedEndpoint:
     Example:
       parameters:
@@ -6664,8 +7140,25 @@ examples:
       responses:
         "429":
           application/json: {"error": {"code": "rate_limit_exceeded", "message": "You've sent too many requests in a short time. Wait a moment and try again."}}
+    insufficient_permissions:
+      parameters:
+        path:
+          endpoint_id: "<id>"
+      responses:
+        "403":
+          application/json: {"error": {"code": "insufficient_permissions", "message": "You can't make this request with your current permissions. Check your API key or your role in the team."}}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: |
+  ## Python SDK Changes:
+  * `friendli_core.dedicated.endpoint_v1.list_computes()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.create()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.list()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.update()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.list_replicas()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.update_policy()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.rename()`:  `error.status[422]` **Added**
+  * `friendli_core.dedicated.endpoint_v1.list_versions()`:  `error.status[422]` **Added**
 generatedFiles:
   - .gitattributes
   - .vscode/settings.json

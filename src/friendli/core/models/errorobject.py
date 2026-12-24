@@ -9,13 +9,13 @@ from friendli.core.types import BaseModel
 
 class ErrorObjectTypedDict(TypedDict):
     code: str
-    "See [Error codes](/openapi/dedicated/error-codes) for every value."
+    "See [Error codes](/openapi/error-codes) for every value."
     message: str
     "A human-readable message providing more details about the error."
 
 
 class ErrorObject(BaseModel):
     code: str
-    "See [Error codes](/openapi/dedicated/error-codes) for every value."
+    "See [Error codes](/openapi/error-codes) for every value."
     message: str
     "A human-readable message providing more details about the error."

@@ -112,7 +112,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Includes:** Every compute instance type the project in `project_id` can deploy an endpoint on.\n- **Use:** Pass a type's `id` as `compute.instance_type_id` when you create or update an endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Includes:** Every compute instance type the project in `project_id` can deploy an endpoint on.\n- **Use:** Pass a type's `id` as `compute.instance_type_id` when you create or update an endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list-computes",
                         "metadata": {
                             "description": "List Dedicated Endpoint Compute Instance Types",
@@ -152,6 +152,13 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.ListDedicatedComputeTypesNotFoundErrorData, http_res
             )
             raise models.ListDedicatedComputeTypesNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedComputeTypesUnprocessableEntityErrorData, http_res
+            )
+            raise models.ListDedicatedComputeTypesUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.SDKError("API error occurred", http_res, http_res_text)
@@ -294,7 +301,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates the endpoint in `project_id`, together with its first version built from the request body. The response returns the first version's ID as `desired_version_id`.\n- **Rollout:** Rolls out the first version.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates the endpoint in `project_id`, together with its first version built from the request body. The response returns the first version's ID as `desired_version_id`.\n- **Rollout:** Rolls out the first version.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/create",
                         "metadata": {
                             "description": "Create a Dedicated Endpoint",
@@ -335,6 +342,13 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.CreateDedicatedEndpointNotFoundErrorData, http_res
             )
             raise models.CreateDedicatedEndpointNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.CreateDedicatedEndpointUnprocessableEntityErrorData, http_res
+            )
+            raise models.CreateDedicatedEndpointUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "429", "application/json"):
             response_data = unmarshal_json_response(
                 models.CreateDedicatedEndpointTooManyRequestsErrorData, http_res
@@ -429,7 +443,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Includes:** The endpoints of the project `project_id`.\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Includes:** The endpoints of the project `project_id`.\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list",
                         "metadata": {
                             "description": "List Dedicated Endpoints",
@@ -467,6 +481,13 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.ListDedicatedEndpointsNotFoundErrorData, http_res
             )
             raise models.ListDedicatedEndpointsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedEndpointsUnprocessableEntityErrorData, http_res
+            )
+            raise models.ListDedicatedEndpointsUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise models.SDKError("API error occurred", http_res, http_res_text)
@@ -541,7 +562,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Settings:** `model`, `compute`, `engine`, `policy` and `logging` are those of `desired_version_id`, the version the endpoint runs or is moving to.\n- **No rollout in progress:** The endpoint's `desired_version_id` equals its `applied_version_id`.\n- **During a rollout:** The endpoint's `desired_version_id` is the version rolling out, and the settings already show it. For what every replica still runs, call [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version) with `applied_version_id`.\n- **After a failed rollout:** The endpoint's `desired_version_id` moves back to the version it ran before. If there is none, it stays on the failed version and the endpoint is `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Settings:** `model`, `compute`, `engine`, `policy` and `logging` are those of `desired_version_id`, the version the endpoint runs or is moving to.\n- **No rollout in progress:** The endpoint's `desired_version_id` equals its `applied_version_id`.\n- **During a rollout:** The endpoint's `desired_version_id` is the version rolling out, and the settings already show it. For what every replica still runs, call [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version) with `applied_version_id`.\n- **After a failed rollout:** The endpoint's `desired_version_id` moves back to the version it ran before. If there is none, it stays on the failed version and the endpoint is `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/get",
                         "metadata": {
                             "description": "Get a Dedicated Endpoint",
@@ -756,7 +777,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out new replicas to replace the running ones.\n- **When to call:** Any status. During a rollout, the new version is built on the version rolling out and becomes the rollout's target, so the earlier changes roll out with yours. The version it replaced ends with it: `APPLIED` if it rolls out, `CANCELLED` if it fails.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `model`, `compute`, `engine` and `logging`. Change the name with [Rename an Endpoint](/openapi/dedicated/v1/endpoint/rename), and `policy` (how many replicas, and so GPUs, the endpoint runs and how it queues requests) with [Update Endpoint Policy](/openapi/dedicated/v1/endpoint/update-policy).\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out new replicas to replace the running ones.\n- **When to call:** Any status. During a rollout, the new version is built on the version rolling out and becomes the rollout's target, so the earlier changes roll out with yours. The version it replaced ends with it: `APPLIED` if it rolls out, `CANCELLED` if it fails.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `model`, `compute`, `engine` and `logging`. Change the name with [Rename an Endpoint](/openapi/dedicated/v1/endpoint/rename), and `policy` (how many replicas, and so GPUs, the endpoint runs and how it queues requests) with [Update Endpoint Policy](/openapi/dedicated/v1/endpoint/update-policy).\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/update",
                         "metadata": {
                             "description": "Update a Dedicated Endpoint",
@@ -802,6 +823,13 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.UpdateDedicatedEndpointConflictErrorData, http_res
             )
             raise models.UpdateDedicatedEndpointConflictError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.UpdateDedicatedEndpointUnprocessableEntityErrorData, http_res
+            )
+            raise models.UpdateDedicatedEndpointUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "429", "application/json"):
             response_data = unmarshal_json_response(
                 models.UpdateDedicatedEndpointTooManyRequestsErrorData, http_res
@@ -883,7 +911,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **When to call:**\n  - `204`: `FAILED`, `STOPPED`\n  - `409`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Deletes the endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **When to call:**\n  - `204`: `FAILED`, `STOPPED`\n  - `409`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Deletes the endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/delete",
                         "metadata": {
                             "description": "Delete a Dedicated Endpoint",
@@ -1005,7 +1033,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Use:** Fast health probes, such as uptime monitors and load balancers. Returns only whether the endpoint can serve requests: `200` `OK` or `503` `UNAVAILABLE`.\n- **For details:** Call [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get) for `status`, or [`GET /dedicated/v1/endpoints/{endpoint_id}/replicas`](/openapi/dedicated/v1/endpoint/list-replicas) for each replica.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Use:** Fast health probes, such as uptime monitors and load balancers. Returns only whether the endpoint can serve requests: `200` `OK` or `503` `UNAVAILABLE`.\n- **For details:** Call [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get) for `status`, or [`GET /dedicated/v1/endpoints/{endpoint_id}/replicas`](/openapi/dedicated/v1/endpoint/list-replicas) for each replica.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/check-health",
                         "metadata": {
                             "description": "Check Dedicated Endpoint Health",
@@ -1141,7 +1169,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Includes:** Every replica the endpoint has at request time, including initializing and terminating ones.\n- **Order:** Newest first, by `created_at`.\n- **During a rollout:** Lists the replicas of every version that is still running. That can be more than two versions when an update replaces a rollout in progress. Each replica's `version_id` shows which version it runs.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Includes:** Every replica the endpoint has at request time, including initializing and terminating ones.\n- **Order:** Newest first, by `created_at`.\n- **During a rollout:** Lists the replicas of every version that is still running. That can be more than two versions when an update replaces a rollout in progress. Each replica's `version_id` shows which version it runs.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list-replicas",
                         "metadata": {
                             "description": "List Dedicated Endpoint Replicas",
@@ -1181,6 +1209,14 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.ListDedicatedEndpointReplicasNotFoundErrorData, http_res
             )
             raise models.ListDedicatedEndpointReplicasNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedEndpointReplicasUnprocessableEntityErrorData,
+                http_res,
+            )
+            raise models.ListDedicatedEndpointReplicasUnprocessableEntityError(
                 response_data, http_res
             )
         if utils.match_response(http_res, "4XX", "*"):
@@ -1328,7 +1364,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out nothing, even during a rollout. Applies the policy to the running replicas at once.\n- **When to call:** Any status. A rollout in progress keeps going, with the new policy. So if you change the policy twice while an update rolls out, the endpoint's `applied_version_id` is likely to jump from the version before the update to the version of your second policy change, skipping the versions in between. Those versions end `APPLIED` with it.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `policy` only.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out nothing, even during a rollout. Applies the policy to the running replicas at once.\n- **When to call:** Any status. A rollout in progress keeps going, with the new policy. So if you change the policy twice while an update rolls out, the endpoint's `applied_version_id` is likely to jump from the version before the update to the version of your second policy change, skipping the versions in between. Those versions end `APPLIED` with it.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `policy` only.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/update-policy",
                         "metadata": {
                             "description": "Update Dedicated Endpoint Policy",
@@ -1378,6 +1414,14 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.UpdateDedicatedEndpointPolicyConflictErrorData, http_res
             )
             raise models.UpdateDedicatedEndpointPolicyConflictError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.UpdateDedicatedEndpointPolicyUnprocessableEntityErrorData,
+                http_res,
+            )
+            raise models.UpdateDedicatedEndpointPolicyUnprocessableEntityError(
                 response_data, http_res
             )
         if utils.match_response(http_res, "429", "application/json"):
@@ -1475,7 +1519,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Any time, in any status.\n- **Result:** Renames the endpoint at once.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Any time, in any status.\n- **Result:** Renames the endpoint at once.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/rename",
                         "metadata": {
                             "description": "Rename a Dedicated Endpoint",
@@ -1516,6 +1560,13 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.RenameDedicatedEndpointNotFoundErrorData, http_res
             )
             raise models.RenameDedicatedEndpointNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RenameDedicatedEndpointUnprocessableEntityErrorData, http_res
+            )
+            raise models.RenameDedicatedEndpointUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "429", "application/json"):
             response_data = unmarshal_json_response(
                 models.RenameDedicatedEndpointTooManyRequestsErrorData, http_res
@@ -1610,7 +1661,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list-versions",
                         "metadata": {
                             "description": "List Dedicated Endpoint Versions",
@@ -1650,6 +1701,14 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 models.ListDedicatedEndpointVersionsNotFoundErrorData, http_res
             )
             raise models.ListDedicatedEndpointVersionsNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedEndpointVersionsUnprocessableEntityErrorData,
+                http_res,
+            )
+            raise models.ListDedicatedEndpointVersionsUnprocessableEntityError(
                 response_data, http_res
             )
         if utils.match_response(http_res, "4XX", "*"):
@@ -1730,7 +1789,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/get-version",
                         "metadata": {
                             "description": "Get a Dedicated Endpoint Version",
@@ -1848,7 +1907,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version. The endpoint's `desired_version_id` becomes this version, such as an earlier one to roll back.\n- **Rollout:** If the version you apply differs from the endpoint's `desired_version_id` only in `policy`, applies the policy at once and any rollout in progress keeps going. Otherwise rolls out new replicas.\n- **When to call:** Any status. The new version replaces a rollout in progress. The replaced version ends `CANCELLED`, or `APPLIED` if its rollout finished first.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version. The endpoint's `desired_version_id` becomes this version, such as an earlier one to roll back.\n- **Rollout:** If the version you apply differs from the endpoint's `desired_version_id` only in `policy`, applies the policy at once and any rollout in progress keeps going. Otherwise rolls out new replicas.\n- **When to call:** Any status. The new version replaces a rollout in progress. The replaced version ends `CANCELLED`, or `APPLIED` if its rollout finished first.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/apply-version",
                         "metadata": {
                             "description": "Apply a Dedicated Endpoint Version",
@@ -1974,7 +2033,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Only with an `AUTO` policy whose `min_replicas` is `0`; otherwise `409`. By status:\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `202`, no change: `SLEEPING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Wake it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Only with an `AUTO` policy whose `min_replicas` is `0`; otherwise `409`. By status:\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `202`, no change: `SLEEPING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Wake it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/sleep",
                         "metadata": {
                             "description": "Sleep a Dedicated Endpoint",
@@ -2101,7 +2160,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `SLEEPING`\n  - `202`, no change: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Brings back replicas of `desired_version_id` to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `SLEEPING`\n  - `202`, no change: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Brings back replicas of `desired_version_id` to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/wake",
                         "metadata": {
                             "description": "Wake a Dedicated Endpoint",
@@ -2226,7 +2285,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`\n  - `202`, no change: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Start it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`\n  - `202`, no change: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Start it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/stop",
                         "metadata": {
                             "description": "Stop a Dedicated Endpoint",
@@ -2346,7 +2405,7 @@ class SyncEndpointV1(BaseEndpointV1, SyncSDK):
                 tags=["SyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `FAILED`, `STOPPED`\n  - `202`, no change: `INITIALIZING`, `RUNNING`\n  - `409`: `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Starts new replicas of `desired_version_id`, waiting for GPUs if none are free.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** The version ends `FAILED` and the endpoint ends `FAILED`; nothing rolls back. If the version's settings caused it, update or apply another version, then start.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `FAILED`, `STOPPED`\n  - `202`, no change: `INITIALIZING`, `RUNNING`\n  - `409`: `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Starts new replicas of `desired_version_id`, waiting for GPUs if none are free.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** The version ends `FAILED` and the endpoint ends `FAILED`; nothing rolls back. If the version's settings caused it, update or apply another version, then start.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/start",
                         "metadata": {
                             "description": "Start a Dedicated Endpoint",
@@ -2503,7 +2562,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Includes:** Every compute instance type the project in `project_id` can deploy an endpoint on.\n- **Use:** Pass a type's `id` as `compute.instance_type_id` when you create or update an endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Includes:** Every compute instance type the project in `project_id` can deploy an endpoint on.\n- **Use:** Pass a type's `id` as `compute.instance_type_id` when you create or update an endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list-computes",
                         "metadata": {
                             "description": "List Dedicated Endpoint Compute Instance Types",
@@ -2543,6 +2602,13 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.ListDedicatedComputeTypesNotFoundErrorData, http_res
             )
             raise models.ListDedicatedComputeTypesNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedComputeTypesUnprocessableEntityErrorData, http_res
+            )
+            raise models.ListDedicatedComputeTypesUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.SDKError("API error occurred", http_res, http_res_text)
@@ -2685,7 +2751,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates the endpoint in `project_id`, together with its first version built from the request body. The response returns the first version's ID as `desired_version_id`.\n- **Rollout:** Rolls out the first version.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates the endpoint in `project_id`, together with its first version built from the request body. The response returns the first version's ID as `desired_version_id`.\n- **Rollout:** Rolls out the first version.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/create",
                         "metadata": {
                             "description": "Create a Dedicated Endpoint",
@@ -2726,6 +2792,13 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.CreateDedicatedEndpointNotFoundErrorData, http_res
             )
             raise models.CreateDedicatedEndpointNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.CreateDedicatedEndpointUnprocessableEntityErrorData, http_res
+            )
+            raise models.CreateDedicatedEndpointUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "429", "application/json"):
             response_data = unmarshal_json_response(
                 models.CreateDedicatedEndpointTooManyRequestsErrorData, http_res
@@ -2820,7 +2893,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Includes:** The endpoints of the project `project_id`.\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Includes:** The endpoints of the project `project_id`.\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list",
                         "metadata": {
                             "description": "List Dedicated Endpoints",
@@ -2858,6 +2931,13 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.ListDedicatedEndpointsNotFoundErrorData, http_res
             )
             raise models.ListDedicatedEndpointsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedEndpointsUnprocessableEntityErrorData, http_res
+            )
+            raise models.ListDedicatedEndpointsUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise models.SDKError("API error occurred", http_res, http_res_text)
@@ -2932,7 +3012,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Settings:** `model`, `compute`, `engine`, `policy` and `logging` are those of `desired_version_id`, the version the endpoint runs or is moving to.\n- **No rollout in progress:** The endpoint's `desired_version_id` equals its `applied_version_id`.\n- **During a rollout:** The endpoint's `desired_version_id` is the version rolling out, and the settings already show it. For what every replica still runs, call [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version) with `applied_version_id`.\n- **After a failed rollout:** The endpoint's `desired_version_id` moves back to the version it ran before. If there is none, it stays on the failed version and the endpoint is `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Settings:** `model`, `compute`, `engine`, `policy` and `logging` are those of `desired_version_id`, the version the endpoint runs or is moving to.\n- **No rollout in progress:** The endpoint's `desired_version_id` equals its `applied_version_id`.\n- **During a rollout:** The endpoint's `desired_version_id` is the version rolling out, and the settings already show it. For what every replica still runs, call [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version) with `applied_version_id`.\n- **After a failed rollout:** The endpoint's `desired_version_id` moves back to the version it ran before. If there is none, it stays on the failed version and the endpoint is `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/get",
                         "metadata": {
                             "description": "Get a Dedicated Endpoint",
@@ -3147,7 +3227,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out new replicas to replace the running ones.\n- **When to call:** Any status. During a rollout, the new version is built on the version rolling out and becomes the rollout's target, so the earlier changes roll out with yours. The version it replaced ends with it: `APPLIED` if it rolls out, `CANCELLED` if it fails.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `model`, `compute`, `engine` and `logging`. Change the name with [Rename an Endpoint](/openapi/dedicated/v1/endpoint/rename), and `policy` (how many replicas, and so GPUs, the endpoint runs and how it queues requests) with [Update Endpoint Policy](/openapi/dedicated/v1/endpoint/update-policy).\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out new replicas to replace the running ones.\n- **When to call:** Any status. During a rollout, the new version is built on the version rolling out and becomes the rollout's target, so the earlier changes roll out with yours. The version it replaced ends with it: `APPLIED` if it rolls out, `CANCELLED` if it fails.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `model`, `compute`, `engine` and `logging`. Change the name with [Rename an Endpoint](/openapi/dedicated/v1/endpoint/rename), and `policy` (how many replicas, and so GPUs, the endpoint runs and how it queues requests) with [Update Endpoint Policy](/openapi/dedicated/v1/endpoint/update-policy).\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/update",
                         "metadata": {
                             "description": "Update a Dedicated Endpoint",
@@ -3193,6 +3273,13 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.UpdateDedicatedEndpointConflictErrorData, http_res
             )
             raise models.UpdateDedicatedEndpointConflictError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.UpdateDedicatedEndpointUnprocessableEntityErrorData, http_res
+            )
+            raise models.UpdateDedicatedEndpointUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "429", "application/json"):
             response_data = unmarshal_json_response(
                 models.UpdateDedicatedEndpointTooManyRequestsErrorData, http_res
@@ -3274,7 +3361,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **When to call:**\n  - `204`: `FAILED`, `STOPPED`\n  - `409`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Deletes the endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **When to call:**\n  - `204`: `FAILED`, `STOPPED`\n  - `409`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Deletes the endpoint.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/delete",
                         "metadata": {
                             "description": "Delete a Dedicated Endpoint",
@@ -3396,7 +3483,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Use:** Fast health probes, such as uptime monitors and load balancers. Returns only whether the endpoint can serve requests: `200` `OK` or `503` `UNAVAILABLE`.\n- **For details:** Call [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get) for `status`, or [`GET /dedicated/v1/endpoints/{endpoint_id}/replicas`](/openapi/dedicated/v1/endpoint/list-replicas) for each replica.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Use:** Fast health probes, such as uptime monitors and load balancers. Returns only whether the endpoint can serve requests: `200` `OK` or `503` `UNAVAILABLE`.\n- **For details:** Call [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get) for `status`, or [`GET /dedicated/v1/endpoints/{endpoint_id}/replicas`](/openapi/dedicated/v1/endpoint/list-replicas) for each replica.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/check-health",
                         "metadata": {
                             "description": "Check Dedicated Endpoint Health",
@@ -3532,7 +3619,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Includes:** Every replica the endpoint has at request time, including initializing and terminating ones.\n- **Order:** Newest first, by `created_at`.\n- **During a rollout:** Lists the replicas of every version that is still running. That can be more than two versions when an update replaces a rollout in progress. Each replica's `version_id` shows which version it runs.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Includes:** Every replica the endpoint has at request time, including initializing and terminating ones.\n- **Order:** Newest first, by `created_at`.\n- **During a rollout:** Lists the replicas of every version that is still running. That can be more than two versions when an update replaces a rollout in progress. Each replica's `version_id` shows which version it runs.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list-replicas",
                         "metadata": {
                             "description": "List Dedicated Endpoint Replicas",
@@ -3572,6 +3659,14 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.ListDedicatedEndpointReplicasNotFoundErrorData, http_res
             )
             raise models.ListDedicatedEndpointReplicasNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedEndpointReplicasUnprocessableEntityErrorData,
+                http_res,
+            )
+            raise models.ListDedicatedEndpointReplicasUnprocessableEntityError(
                 response_data, http_res
             )
         if utils.match_response(http_res, "4XX", "*"):
@@ -3719,7 +3814,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                         },
                     ],
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out nothing, even during a rollout. Applies the policy to the running replicas at once.\n- **When to call:** Any status. A rollout in progress keeps going, with the new policy. So if you change the policy twice while an update rolls out, the endpoint's `applied_version_id` is likely to jump from the version before the update to the version of your second policy change, skipping the versions in between. Those versions end `APPLIED` with it.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `policy` only.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates a new version, even if no setting changes. The response returns its ID as `desired_version_id`.\n- **Rollout:** Rolls out nothing, even during a rollout. Applies the policy to the running replicas at once.\n- **When to call:** Any status. A rollout in progress keeps going, with the new policy. So if you change the policy twice while an update rolls out, the endpoint's `applied_version_id` is likely to jump from the version before the update to the version of your second policy change, skipping the versions in between. Those versions end `APPLIED` with it.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **New version built from:** The new version copies the settings of the endpoint's `desired_version_id` and applies your changes. If you send `base_version_id` and it names a different version, the request returns `409` `endpoint_version_conflict` and changes nothing.\n- **Changes:** `policy` only.\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/update-policy",
                         "metadata": {
                             "description": "Update Dedicated Endpoint Policy",
@@ -3769,6 +3864,14 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.UpdateDedicatedEndpointPolicyConflictErrorData, http_res
             )
             raise models.UpdateDedicatedEndpointPolicyConflictError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.UpdateDedicatedEndpointPolicyUnprocessableEntityErrorData,
+                http_res,
+            )
+            raise models.UpdateDedicatedEndpointPolicyUnprocessableEntityError(
                 response_data, http_res
             )
         if utils.match_response(http_res, "429", "application/json"):
@@ -3866,7 +3969,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Any time, in any status.\n- **Result:** Renames the endpoint at once.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Any time, in any status.\n- **Result:** Renames the endpoint at once.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/rename",
                         "metadata": {
                             "description": "Rename a Dedicated Endpoint",
@@ -3907,6 +4010,13 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.RenameDedicatedEndpointNotFoundErrorData, http_res
             )
             raise models.RenameDedicatedEndpointNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.RenameDedicatedEndpointUnprocessableEntityErrorData, http_res
+            )
+            raise models.RenameDedicatedEndpointUnprocessableEntityError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "429", "application/json"):
             response_data = unmarshal_json_response(
                 models.RenameDedicatedEndpointTooManyRequestsErrorData, http_res
@@ -4001,7 +4111,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Order:** Newest first, by `created_at`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/list-versions",
                         "metadata": {
                             "description": "List Dedicated Endpoint Versions",
@@ -4041,6 +4151,14 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 models.ListDedicatedEndpointVersionsNotFoundErrorData, http_res
             )
             raise models.ListDedicatedEndpointVersionsNotFoundError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "422", "application/json"):
+            response_data = unmarshal_json_response(
+                models.ListDedicatedEndpointVersionsUnprocessableEntityErrorData,
+                http_res,
+            )
+            raise models.ListDedicatedEndpointVersionsUnprocessableEntityError(
                 response_data, http_res
             )
         if utils.match_response(http_res, "4XX", "*"):
@@ -4121,7 +4239,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/get-version",
                         "metadata": {
                             "description": "Get a Dedicated Endpoint Version",
@@ -4239,7 +4357,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version. The endpoint's `desired_version_id` becomes this version, such as an earlier one to roll back.\n- **Rollout:** If the version you apply differs from the endpoint's `desired_version_id` only in `policy`, applies the policy at once and any rollout in progress keeps going. Otherwise rolls out new replicas.\n- **When to call:** Any status. The new version replaces a rollout in progress. The replaced version ends `CANCELLED`, or `APPLIED` if its rollout finished first.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version. The endpoint's `desired_version_id` becomes this version, such as an earlier one to roll back.\n- **Rollout:** If the version you apply differs from the endpoint's `desired_version_id` only in `policy`, applies the policy at once and any rollout in progress keeps going. Otherwise rolls out new replicas.\n- **When to call:** Any status. The new version replaces a rollout in progress. The replaced version ends `CANCELLED`, or `APPLIED` if its rollout finished first.\n  - Takes effect now: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - Takes effect on start or wake: `SLEEPING`, `FAILED`, `STOPPING`, `STOPPED`\n- **Check the result:** Poll [`GET /dedicated/v1/endpoints/{endpoint_id}/versions/{version_id}`](/openapi/dedicated/v1/endpoint/get-version).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/apply-version",
                         "metadata": {
                             "description": "Apply a Dedicated Endpoint Version",
@@ -4365,7 +4483,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Only with an `AUTO` policy whose `min_replicas` is `0`; otherwise `409`. By status:\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `202`, no change: `SLEEPING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Wake it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:** Only with an `AUTO` policy whose `min_replicas` is `0`; otherwise `409`. By status:\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `202`, no change: `SLEEPING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Wake it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/sleep",
                         "metadata": {
                             "description": "Sleep a Dedicated Endpoint",
@@ -4492,7 +4610,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `SLEEPING`\n  - `202`, no change: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Brings back replicas of `desired_version_id` to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `SLEEPING`\n  - `202`, no change: `INITIALIZING`, `RUNNING`, `UPDATING`, `WAKING`\n  - `409`: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Brings back replicas of `desired_version_id` to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** This version ends `FAILED` and the endpoint rolls back to the version it ran before. If there is none, the endpoint ends `FAILED`.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/wake",
                         "metadata": {
                             "description": "Wake a Dedicated Endpoint",
@@ -4617,7 +4735,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`\n  - `202`, no change: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Start it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `INITIALIZING`, `RUNNING`, `UPDATING`, `SLEEPING`, `WAKING`\n  - `202`, no change: `FAILED`, `STOPPING`, `STOPPED`\n- **Result:** Its replicas stop taking new requests at once and give requests in flight a short time to finish before cutting them off. Start it to serve requests again.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/stop",
                         "metadata": {
                             "description": "Stop a Dedicated Endpoint",
@@ -4737,7 +4855,7 @@ class AsyncEndpointV1(BaseEndpointV1, AsyncSDK):
                 tags=["AsyncDedicated.EndpointV1"],
                 extensions={
                     "x-mint": {
-                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/dedicated/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `FAILED`, `STOPPED`\n  - `202`, no change: `INITIALIZING`, `RUNNING`\n  - `409`: `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Starts new replicas of `desired_version_id`, waiting for GPUs if none are free.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** The version ends `FAILED` and the endpoint ends `FAILED`; nothing rolls back. If the version's settings caused it, update or apply another version, then start.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
+                        "content": "<Note>\n**Limited Preview**\n\nThe `/dedicated/v1` Endpoint API is available to a limited audience. To request access, [contact support](mailto:support@friendli.ai). To use the previous version, see [`/dedicated/beta` Endpoint API](/openapi/management/overview#endpoint).\n</Note>\n\n- **Version:** Creates no version.\n- **Rollout:** Rolls out nothing.\n- **When to call:**\n  - `202`: `FAILED`, `STOPPED`\n  - `202`, no change: `INITIALIZING`, `RUNNING`\n  - `409`: `UPDATING`, `SLEEPING`, `WAKING`, `STOPPING`\n- **Result:** Starts new replicas of `desired_version_id`, waiting for GPUs if none are free.\n- **Check the result:** `202` means the request was accepted, not done. Poll [`GET /dedicated/v1/endpoints/{endpoint_id}`](/openapi/dedicated/v1/endpoint/get).\n- **If it fails:** The version ends `FAILED` and the endpoint ends `FAILED`; nothing rolls back. If the version's settings caused it, update or apply another version, then start.\n\nTo request successfully, it is mandatory to enter a **personal API key** (e.g. flp_XXX) value in the **Bearer Token** field.\nRefer to the [authentication section](/openapi/introduction#authentication) on our introduction page to learn how to acquire this variable and [visit here](https://friendli.ai/suite/~/setting/keys) to generate your API key.",
                         "href": "/openapi/dedicated/v1/endpoint/start",
                         "metadata": {
                             "description": "Start a Dedicated Endpoint",

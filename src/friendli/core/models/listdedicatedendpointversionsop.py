@@ -75,6 +75,28 @@ class ListDedicatedEndpointVersionsRequest(BaseModel):
         return m
 
 
+class ListDedicatedEndpointVersionsUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class ListDedicatedEndpointVersionsUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: ListDedicatedEndpointVersionsUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: ListDedicatedEndpointVersionsUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class ListDedicatedEndpointVersionsNotFoundErrorData(BaseModel):
     error: ErrorObject
 

@@ -62,6 +62,28 @@ class UpdateDedicatedEndpointPolicyTooManyRequestsError(FriendliCoreError):
         object.__setattr__(self, "data", data)
 
 
+class UpdateDedicatedEndpointPolicyUnprocessableEntityErrorData(BaseModel):
+    error: ErrorObject
+
+
+@dataclass(unsafe_hash=True)
+class UpdateDedicatedEndpointPolicyUnprocessableEntityError(FriendliCoreError):
+    """Unprocessable Entity"""
+
+    data: UpdateDedicatedEndpointPolicyUnprocessableEntityErrorData = field(hash=False)
+
+    def __init__(
+        self,
+        data: UpdateDedicatedEndpointPolicyUnprocessableEntityErrorData,
+        raw_response: httpx.Response,
+        body: str | None = None,
+    ):
+        fallback = body or raw_response.text
+        message = str(data.error.message) or fallback
+        super().__init__(message, raw_response, body)
+        object.__setattr__(self, "data", data)
+
+
 class UpdateDedicatedEndpointPolicyConflictErrorData(BaseModel):
     error: ErrorObject
 

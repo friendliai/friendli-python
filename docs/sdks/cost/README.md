@@ -47,10 +47,15 @@ with SyncFriendli(
 
 ### Response
 
-**[models.CostResponse](../../models/costresponse.md)**
+**[models.GetCostResponse](../../models/getcostresponse.md)**
 
 ### Errors
 
-| Error Type      | Status Code     | Content Type    |
-| --------------- | --------------- | --------------- |
-| models.SDKError | 4XX, 5XX        | \*/\*           |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| models.GetCostUnauthorizedError        | 401                                    | application/json                       |
+| models.GetCostForbiddenError           | 403                                    | application/json                       |
+| models.GetCostNotFoundError            | 404                                    | application/json                       |
+| models.GetCostUnprocessableEntityError | 422                                    | application/json                       |
+| models.GetCostTooManyRequestsError     | 429                                    | application/json                       |
+| models.SDKError                        | 4XX, 5XX                               | \*/\*                                  |
